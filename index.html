@@ -1,0 +1,1913 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>網頁設計全解詞典 — 136 個必懂網頁與現代開發專有名詞</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- PDF 直接下載匯出引擎 (不依賴瀏覽器 window.print) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <!-- Google Fonts: Noto Serif TC (書籍標題感) + Noto Sans TC & Inter (清晰內文) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Noto Serif TC"', 'Georgia', 'serif'],
+            sans: ['"Inter"', '"Noto Sans TC"', 'sans-serif'],
+          },
+          colors: {
+            paper: {
+              50: '#FDFBF7',
+              100: '#FAF6EE',
+              200: '#EFE8DA',
+              300: '#DFD4C0',
+            },
+            ink: {
+              900: '#1C1917',
+              700: '#44403C',
+              500: '#78716C',
+            },
+            editorial: {
+              navy: '#1E3A5F',
+              gold: '#B45309',
+              sage: '#2F6F5E',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* 細緻書籍質感滾動條 */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D6CEC0;
+      border-radius: 9999px;
+    }
+    .dark ::-webkit-scrollbar-thumb {
+      background: #3F3F46;
+    }
+    /* 書頁質感微調 */
+    .book-shadow {
+      box-shadow: 0 2px 12px -2px rgba(28, 25, 23, 0.06), 0 1px 3px rgba(28, 25, 23, 0.04);
+    }
+    .dark .book-shadow {
+      box-shadow: 0 4px 20px -4px rgba(0, 0, 0, 0.45);
+    }
+    mark {
+      background-color: #FDE68A;
+      color: #1C1917;
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+    .dark mark {
+      background-color: #B45309;
+      color: #FFFBEB;
+    }
+    /* 點擊左側細目跳轉時的高亮動畫 */
+    @keyframes flashRing {
+      0%   { box-shadow: 0 0 0 0 rgba(180, 83, 9, 0.55); border-color: #B45309; }
+      40%  { box-shadow: 0 0 0 6px rgba(180, 83, 9, 0.25); border-color: #B45309; }
+      100% { box-shadow: 0 0 0 0 rgba(180, 83, 9, 0); }
+    }
+    .term-flash {
+      animation: flashRing 1.6s ease-out;
+    }
+    /* A4 紙張視覺預覽 (螢幕檢視用) */
+    .a4-sheet {
+      width: 100%;
+      max-width: 210mm;
+      margin-left: auto;
+      margin-right: auto;
+      background-color: #FFFFFF;
+      color: #1C1917;
+      box-shadow: 0 10px 30px -5px rgba(28, 25, 23, 0.12), 0 2px 6px rgba(28, 25, 23, 0.06);
+    }
+    /* A4 列印與 PDF 輸出專用樣式 */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm 12mm 14mm 12mm;
+      }
+      html, body {
+        background: #FFFFFF !important;
+        color: #111827 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      main, .print-main-wrapper {
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: none !important;
+        width: 100% !important;
+      }
+      #printSummarySection {
+        display: block !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+        background: #FFFFFF !important;
+      }
+      #a4PrintableDoc {
+        max-width: none !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        background: #FFFFFF !important;
+        color: #111827 !important;
+      }
+      .print-chapter-header {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+      .print-term-row {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .print-page-break {
+        break-before: page;
+        page-break-before: always;
+      }
+    }
+  </style>
+</head>
+<body class="bg-paper-100 text-ink-900 dark:bg-zinc-950 dark:text-zinc-100 font-sans antialiased selection:bg-amber-200 dark:selection:bg-amber-800">
+
+  <!-- 手機版側邊欄遮罩 -->
+  <div id="mobileOverlay" class="no-print fixed inset-0 bg-black/40 backdrop-blur-xs z-40 hidden lg:hidden transition-opacity" onclick="toggleMobileSidebar(false)"></div>
+
+  <!-- 整體雙欄書籍版面 -->
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- 左側：詞典目錄側邊欄 (條列式分類與細目清單) -->
+    <aside id="sidebar" class="no-print fixed lg:sticky top-0 left-0 z-50 h-screen w-80 xl:w-[340px] bg-paper-50 dark:bg-zinc-900 border-r border-paper-200 dark:border-zinc-800 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-out">
+      
+      <!-- 書籍封面識別區 -->
+      <div class="p-6 border-b border-paper-200 dark:border-zinc-800 flex items-start justify-between">
+        <div>
+          <div class="inline-flex items-center gap-1.5 text-xs font-semibold tracking-widest uppercase text-editorial-gold dark:text-amber-400 mb-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+            WEB LEXICON · 2026
+          </div>
+          <h1 class="font-serif text-xl font-bold tracking-tight text-editorial-navy dark:text-zinc-100 leading-snug">
+            網頁設計全解詞典
+          </h1>
+          <p class="text-xs text-ink-500 dark:text-zinc-400 mt-1">
+            100 核心名詞 ＋ 36 現代開發增訂版
+          </p>
+        </div>
+        <button onclick="toggleMobileSidebar(false)" class="lg:hidden p-2 rounded-lg text-ink-500 hover:bg-paper-200 dark:hover:bg-zinc-800" aria-label="關閉目錄">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- 快速篩選標籤 -->
+      <div class="px-4 py-3 border-b border-paper-200 dark:border-zinc-800 grid grid-cols-2 gap-1.5 text-xs">
+        <button onclick="setFilterMode('all')" id="filter-all" class="filter-btn px-2.5 py-2 rounded-lg font-medium transition-colors text-left flex items-center justify-between bg-editorial-navy text-white">
+          <span>全部詞條</span>
+          <span class="opacity-80 font-mono" id="count-all">136</span>
+        </button>
+        <button onclick="setFilterMode('core')" id="filter-core" class="filter-btn px-2.5 py-2 rounded-lg font-medium transition-colors text-left flex items-center justify-between bg-paper-200/70 dark:bg-zinc-800 text-ink-700 dark:text-zinc-300 hover:bg-paper-200">
+          <span>原版核心</span>
+          <span class="opacity-70 font-mono">100</span>
+        </button>
+        <button onclick="setFilterMode('new')" id="filter-new" class="filter-btn px-2.5 py-2 rounded-lg font-medium transition-colors text-left flex items-center justify-between bg-paper-200/70 dark:bg-zinc-800 text-ink-700 dark:text-zinc-300 hover:bg-paper-200">
+          <span>現代擴充</span>
+          <span class="opacity-70 font-mono">36</span>
+        </button>
+        <button onclick="setFilterMode('bookmarks')" id="filter-bookmarks" class="filter-btn px-2.5 py-2 rounded-lg font-medium transition-colors text-left flex items-center justify-between bg-paper-200/70 dark:bg-zinc-800 text-ink-700 dark:text-zinc-300 hover:bg-paper-200">
+          <span>★ 書籤</span>
+          <span class="opacity-70 font-mono" id="count-bookmarks">0</span>
+        </button>
+      </div>
+
+      <!-- 章節目錄列表 (條列式分類 + 細目大綱) -->
+      <nav class="flex-1 overflow-y-auto px-3 py-3 space-y-1.5" aria-label="章節目錄">
+        <div class="px-2 pb-1.5 flex items-center justify-between border-b border-paper-200/80 dark:border-zinc-800">
+          <span class="text-[11px] font-bold uppercase tracking-widest text-ink-500 dark:text-zinc-500">
+            分類與細目清單 (136)
+          </span>
+          <button id="toggleAllChaptersBtn" onclick="toggleAllChapters()" class="text-[11px] font-medium text-editorial-navy dark:text-amber-400 hover:underline">
+            全部收合
+          </button>
+        </div>
+        <div id="chapterNavList" class="space-y-2 pt-1">
+          <!-- JS 動態生成條列式分類與細目 -->
+        </div>
+      </nav>
+
+      <!-- 側邊欄頁尾工具 -->
+      <div class="p-3.5 border-t border-paper-200 dark:border-zinc-800 bg-paper-100/60 dark:bg-zinc-900/80 space-y-2">
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="openRandomTerm()" class="py-2 px-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-medium transition-colors flex items-center justify-center gap-1.5 shadow-sm">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+            隨機抽詞
+          </button>
+          <button onclick="scrollToPrintSummary()" class="py-2 px-2.5 rounded-xl bg-editorial-navy hover:opacity-90 text-white text-xs font-medium transition-opacity flex items-center justify-center gap-1.5 shadow-sm">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+            A4 統整列印
+          </button>
+        </div>
+        <p class="text-[11px] text-center text-ink-500 dark:text-zinc-500">
+          點擊左側細目可快速定位；點擊卡片開啟精讀
+        </p>
+      </div>
+    </aside>
+
+    <!-- 右側：主閱讀區 -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- 頂部黏性工具列 (搜尋 + 檢視模式 + 主題切換) -->
+      <header class="no-print sticky top-0 z-30 bg-paper-100/90 dark:bg-zinc-950/90 backdrop-blur-md border-b border-paper-200 dark:border-zinc-800 px-4 sm:px-6 lg:px-8 py-3">
+        <div class="max-w-5xl mx-auto flex items-center gap-3">
+          <!-- 手機版目錄按鈕 -->
+          <button onclick="toggleMobileSidebar(true)" class="lg:hidden p-2.5 rounded-xl bg-paper-50 dark:bg-zinc-900 border border-paper-200 dark:border-zinc-800 text-ink-700 dark:text-zinc-200" aria-label="開啟目錄">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+
+          <!-- 即時搜尋框 -->
+          <div class="relative flex-1">
+            <svg class="w-4 h-4 text-ink-500 dark:text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="搜尋名詞、縮寫、白話解釋或比喻（例如：React、API、留白、SEO、Vercel...）"
+              class="w-full pl-10 pr-10 py-2.5 rounded-xl bg-paper-50 dark:bg-zinc-900 border border-paper-200 dark:border-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-editorial-navy/40 dark:focus:ring-amber-500/40 focus:border-editorial-navy dark:focus:border-amber-500 transition-all"
+              oninput="handleSearch(this.value)"
+            />
+            <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-ink-500 hover:text-ink-900 dark:hover:text-white p-1" aria-label="清除搜尋">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+          </div>
+
+          <!-- 排版切換 (雙欄卡片 / 單欄精讀) -->
+          <div class="hidden sm:flex items-center bg-paper-50 dark:bg-zinc-900 border border-paper-200 dark:border-zinc-800 rounded-xl p-1">
+            <button id="view-grid" onclick="setViewMode('grid')" class="p-1.5 rounded-lg bg-editorial-navy text-white transition-colors" title="雙欄詞典檢視">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+            </button>
+            <button id="view-list" onclick="setViewMode('list')" class="p-1.5 rounded-lg text-ink-500 hover:text-ink-900 dark:hover:text-white transition-colors" title="單欄書頁精讀">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+          </div>
+
+          <!-- 日間紙質 / 夜間深色切換 -->
+          <button onclick="toggleTheme()" id="themeToggle" class="p-2.5 rounded-xl bg-paper-50 dark:bg-zinc-900 border border-paper-200 dark:border-zinc-800 text-ink-700 dark:text-amber-400 hover:bg-paper-200/70 dark:hover:bg-zinc-800 transition-colors" title="切換紙質淺色 / 夜間深色模式">
+            <svg id="icon-moon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+            <svg id="icon-sun" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          </button>
+
+          <!-- 快速輸出 A4 PDF 按鈕 -->
+          <button onclick="exportA4PDF()" class="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-editorial-navy dark:bg-amber-600 text-white text-xs font-semibold hover:opacity-90 transition-opacity shrink-0 shadow-xs" title="直接生成並下載 A4 格式 PDF 檔案">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            下載 A4 PDF
+          </button>
+        </div>
+      </header>
+
+      <!-- 主內容容器 -->
+      <main class="flex-1 px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+        <div class="print-main-wrapper max-w-5xl mx-auto">
+
+          <!-- 書籍扉頁 (Title Page Banner) -->
+          <section id="heroBanner" class="no-print mb-8 rounded-2xl bg-paper-50 dark:bg-zinc-900 border border-paper-200 dark:border-zinc-800 p-6 sm:p-8 book-shadow relative overflow-hidden">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+              <div class="max-w-2xl">
+                <div class="inline-flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-editorial-gold dark:text-amber-400 mb-2">
+                  <span>📖 數位精裝詞典 · 附生活比喻</span>
+                </div>
+                <h2 class="font-serif text-2xl sm:text-3xl font-black text-editorial-navy dark:text-white tracking-tight leading-tight">
+                  從網頁基礎到 AI 時代的 136 個關鍵名詞
+                </h2>
+                <p class="text-sm sm:text-base text-ink-700 dark:text-zinc-300 mt-3 leading-relaxed">
+                  本詞典以經典「100 個網頁設計必懂名詞」為骨幹，重新梳理 <strong>7 大知識章節</strong>，並增補 <strong>36 個現代雲端部署與 AI 協作開發詞條</strong>。每個詞條皆附「白話定義」與「一句話生活比喻」，幫助您無痛建立完整的網頁開發知識地圖。
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-2 sm:gap-3 shrink-0">
+                <div class="px-4 py-2.5 rounded-xl bg-paper-100 dark:bg-zinc-800/80 border border-paper-200 dark:border-zinc-700 text-center min-w-[84px]">
+                  <div class="font-serif text-xl font-bold text-editorial-navy dark:text-amber-400">7</div>
+                  <div class="text-[11px] text-ink-500 dark:text-zinc-400">大知識章節</div>
+                </div>
+                <div class="px-4 py-2.5 rounded-xl bg-paper-100 dark:bg-zinc-800/80 border border-paper-200 dark:border-zinc-700 text-center min-w-[84px]">
+                  <div class="font-serif text-xl font-bold text-editorial-navy dark:text-amber-400">136</div>
+                  <div class="text-[11px] text-ink-500 dark:text-zinc-400">完整白話詞條</div>
+                </div>
+                <div class="px-4 py-2.5 rounded-xl bg-paper-100 dark:bg-zinc-800/80 border border-paper-200 dark:border-zinc-700 text-center min-w-[84px]">
+                  <div class="font-serif text-xl font-bold text-editorial-sage dark:text-emerald-400">+36</div>
+                  <div class="text-[11px] text-ink-500 dark:text-zinc-400">現代增補新詞</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 當前篩選狀態列 -->
+          <div class="no-print flex flex-wrap items-center justify-between gap-2 mb-5 pb-3 border-b border-paper-200 dark:border-zinc-800">
+            <div class="flex items-center gap-2 text-sm">
+              <span class="font-serif font-bold text-editorial-navy dark:text-zinc-100" id="currentViewTitle">全部章節詞條</span>
+              <span class="text-xs px-2 py-0.5 rounded-full bg-paper-200 dark:bg-zinc-800 text-ink-700 dark:text-zinc-300 font-mono" id="resultCountBadge">顯示 136 筆</span>
+            </div>
+            <button id="resetFiltersBtn" onclick="resetAllFilters()" class="hidden text-xs font-medium text-editorial-gold dark:text-amber-400 hover:underline">
+              重置所有篩選條件
+            </button>
+          </div>
+
+          <!-- 詞條內容區 (依章節分組渲染) -->
+          <div id="dictionaryContainer" class="no-print space-y-10">
+            <!-- JS 動態渲染 -->
+          </div>
+
+          <!-- 無搜尋結果畫面 -->
+          <div id="emptyState" class="no-print hidden py-16 text-center rounded-2xl bg-paper-50 dark:bg-zinc-900 border border-dashed border-paper-300 dark:border-zinc-700">
+            <div class="text-4xl mb-3">📚</div>
+            <h3 class="font-serif text-lg font-bold text-ink-900 dark:text-zinc-100">找不到相符的詞條</h3>
+            <p class="text-sm text-ink-500 dark:text-zinc-400 mt-1">請試試其他關鍵字，或清除篩選條件瀏覽全部 136 個詞條。</p>
+            <button onclick="resetAllFilters()" class="mt-4 px-4 py-2 rounded-xl bg-editorial-navy text-white text-sm font-medium hover:opacity-90 transition-opacity">
+              顯示全部詞條
+            </button>
+          </div>
+
+          <!-- =============================================================== -->
+          <!-- 底部：A4 紙本統整閱讀與 PDF 列印專區 -->
+          <!-- =============================================================== -->
+          <section id="printSummarySection" class="mt-16 pt-10 border-t-2 border-dashed border-paper-300 dark:border-zinc-700 scroll-mt-20">
+            
+            <!-- 螢幕專用控制列 (列印時自動隱藏) -->
+            <div class="no-print mb-6 rounded-2xl bg-paper-50 dark:bg-zinc-900 border border-paper-200 dark:border-zinc-800 p-5 sm:p-6 book-shadow">
+              <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                  <div class="inline-flex items-center gap-1.5 text-xs font-bold tracking-wider uppercase text-editorial-gold dark:text-amber-400 mb-1">
+                    <span>🖨️ A4 紙本閱讀與列印專區</span>
+                  </div>
+                  <h3 class="font-serif text-xl sm:text-2xl font-bold text-editorial-navy dark:text-white">
+                    全書 136 詞條 A4 統整總表（可直接下載 PDF）
+                  </h3>
+                  <p class="text-xs sm:text-sm text-ink-500 dark:text-zinc-400 mt-1">
+                    下方已為您編排為標準 <strong>A4 直式（210 × 297mm）</strong> 書頁格式。點擊「<strong>直接下載 A4 PDF</strong>」將自動分頁並匯出 PDF 檔；若想印出可選取文字版本，也可下載離線列印檔於電腦開啟列印。
+                  </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 shrink-0">
+                  <!-- 版面密度切換 -->
+                  <div class="inline-flex items-center bg-paper-200/80 dark:bg-zinc-800 p-1 rounded-xl text-xs">
+                    <button id="print-mode-detailed" onclick="setPrintLayoutMode('detailed')" class="px-3 py-1.5 rounded-lg font-medium bg-white dark:bg-zinc-700 text-editorial-navy dark:text-white shadow-xs transition-all">
+                      完整詳解版
+                    </button>
+                    <button id="print-mode-compact" onclick="setPrintLayoutMode('compact')" class="px-3 py-1.5 rounded-lg font-medium text-ink-600 dark:text-zinc-400 hover:text-ink-900 dark:hover:text-white transition-all">
+                      精簡速查版
+                    </button>
+                  </div>
+                  <!-- 直接生成並下載 A4 PDF 按鈕 -->
+                  <button onclick="exportA4PDF()" class="px-4 py-2 rounded-xl bg-editorial-navy hover:opacity-90 dark:bg-amber-600 text-white text-sm font-semibold transition-opacity flex items-center gap-2 shadow-sm">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                    直接下載 A4 PDF
+                  </button>
+                  <!-- 離線純淨 HTML 列印備援 -->
+                  <button onclick="downloadPrintableHTML()" class="px-3.5 py-2 rounded-xl bg-paper-200/90 hover:bg-paper-300/80 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-ink-900 dark:text-zinc-200 text-xs font-semibold transition-colors flex items-center gap-1.5" title="下載獨立 A4 排版 HTML，在本機瀏覽器開啟即可列印純文字向量 PDF">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                    下載離線列印檔
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- A4 實質列印紙張容器 (螢幕上模擬白紙，列印時滿版輸出) -->
+            <div id="a4PrintableDoc" class="a4-sheet rounded-xl border border-paper-300 dark:border-zinc-700 p-6 sm:p-10 md:p-12">
+              <!-- JS 動態渲染完整 A4 紙本統整內容 -->
+            </div>
+          </section>
+
+          <!-- 頁尾版權與閱讀註記 -->
+          <footer class="no-print mt-14 pt-6 border-t border-paper-200 dark:border-zinc-800 text-center text-xs text-ink-500 dark:text-zinc-500 pb-8">
+            <p class="font-serif text-sm text-ink-700 dark:text-zinc-400 mb-1">《網頁設計全解詞典》數位典藏版</p>
+            <p>架構參考「100個網頁設計需要知道的名詞」，並針對現代全端開發、雲端部署與 AI 協作進行深度擴充與白話詮釋。</p>
+          </footer>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- 單詞翻頁精讀 Modal (Pocket Dictionary Focus View) -->
+  <div id="termModal" class="no-print fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-xs" onclick="if(event.target===this) closeModal()">
+    <div class="w-full max-w-2xl rounded-2xl bg-paper-50 dark:bg-zinc-900 border border-paper-200 dark:border-zinc-700 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+      <!-- Modal 頂部列 -->
+      <div class="px-6 py-4 bg-paper-100 dark:bg-zinc-800/80 border-b border-paper-200 dark:border-zinc-700 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span id="modalIndex" class="font-mono text-xs font-bold text-editorial-navy dark:text-amber-400">#001</span>
+          <span id="modalChapter" class="text-xs font-medium text-ink-500 dark:text-zinc-400">Ch.01 基礎概念</span>
+          <span id="modalBadge" class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-paper-200 text-ink-700 dark:bg-zinc-700 dark:text-zinc-300">原版核心 100</span>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="modalBookmarkBtn" onclick="toggleModalBookmark()" class="p-2 rounded-lg text-ink-500 hover:bg-paper-200 dark:hover:bg-zinc-700 transition-colors" title="加入或移除書籤" aria-label="書籤">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>
+          </button>
+          <button onclick="closeModal()" class="p-2 rounded-lg text-ink-500 hover:bg-paper-200 dark:hover:bg-zinc-700 transition-colors" aria-label="關閉">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Modal 內容區 -->
+      <div class="p-6 sm:p-8 overflow-y-auto space-y-5">
+        <div>
+          <h3 id="modalTitle" class="font-serif text-2xl sm:text-3xl font-bold text-editorial-navy dark:text-white leading-snug">HTML</h3>
+          <p id="modalFull" class="text-xs font-mono text-ink-500 dark:text-zinc-400 mt-1">HyperText Markup Language</p>
+        </div>
+
+        <div class="space-y-2">
+          <div class="text-xs font-bold uppercase tracking-wider text-ink-500 dark:text-zinc-400">白話定義</div>
+          <p id="modalDef" class="text-base text-ink-900 dark:text-zinc-200 leading-relaxed"></p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-amber-50/90 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-900/50">
+          <div class="text-xs font-bold text-amber-800 dark:text-amber-400 mb-1">💡 一句話生活比喻</div>
+          <p id="modalAnalogy" class="text-sm text-amber-950 dark:text-amber-200 leading-relaxed"></p>
+        </div>
+
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-ink-500 dark:text-zinc-400 mb-2">關聯詞條（點擊直接跳轉）</div>
+          <div id="modalTags" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+
+      <!-- Modal 底部翻頁 -->
+      <div class="px-6 py-3.5 bg-paper-100 dark:bg-zinc-800/80 border-t border-paper-200 dark:border-zinc-700 flex items-center justify-between">
+        <button onclick="navigateModal(-1)" class="px-3.5 py-2 rounded-xl text-sm font-medium bg-paper-50 dark:bg-zinc-900 border border-paper-200 dark:border-zinc-700 hover:bg-paper-200 dark:hover:bg-zinc-700 transition-colors flex items-center gap-1.5">
+          ← 上一詞條
+        </button>
+        <span id="modalCounter" class="text-xs font-mono text-ink-500 dark:text-zinc-400">1 / 136</span>
+        <button onclick="navigateModal(1)" class="px-3.5 py-2 rounded-xl text-sm font-medium bg-paper-50 dark:bg-zinc-900 border border-paper-200 dark:border-zinc-700 hover:bg-paper-200 dark:hover:bg-zinc-700 transition-colors flex items-center gap-1.5">
+          下一詞條 →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 輕量通知 Toast -->
+  <div id="toast" class="no-print fixed bottom-6 right-6 z-50 px-4 py-2.5 rounded-xl bg-ink-900 dark:bg-zinc-100 text-white dark:text-ink-900 text-sm font-medium shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+  </div>
+
+  <!-- PDF 匯出進度彈窗 -->
+  <div id="pdfProgressModal" class="no-print fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/55 backdrop-blur-xs">
+    <div class="w-full max-w-sm rounded-2xl bg-paper-50 dark:bg-zinc-900 border border-paper-200 dark:border-zinc-700 p-6 shadow-2xl text-center space-y-4">
+      <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-editorial-navy/10 dark:bg-amber-500/15 text-editorial-navy dark:text-amber-400">
+        <svg class="w-6 h-6 animate-spin" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+        </svg>
+      </div>
+      <div>
+        <h4 class="font-serif text-lg font-bold text-editorial-navy dark:text-white">正在排版並匯出 A4 PDF</h4>
+        <p id="pdfProgressText" class="text-xs text-ink-500 dark:text-zinc-400 mt-1">準備 136 個詞條與自動分頁中...</p>
+      </div>
+      <div class="w-full h-2 rounded-full bg-paper-200 dark:bg-zinc-800 overflow-hidden">
+        <div id="pdfProgressBar" class="h-full bg-editorial-navy dark:bg-amber-500 transition-all duration-200 rounded-full" style="width: 5%"></div>
+      </div>
+      <p class="text-[11px] text-ink-500 dark:text-zinc-500">完成後會自動開始下載，請稍候幾秒鐘</p>
+    </div>
+  </div>
+
+  <!-- 回到頂部按鈕 -->
+  <button id="backToTop" onclick="window.scrollTo({top:0, behavior:'smooth'})" class="no-print fixed bottom-6 left-6 lg:left-auto lg:right-6 z-30 p-3 rounded-full bg-editorial-navy text-white shadow-lg opacity-0 pointer-events-none transition-all duration-300 hover:scale-105" aria-label="回到頂部">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
+  </button>
+
+  <script>
+    // =========================================================================
+    // 1. 章節定義 (7 大章節，完整對應並擴充原檔案架構)
+    // =========================================================================
+    const CHAPTERS = [
+      { id: 'basic',    num: 'Ch.01', title: '基礎概念',       desc: '網站運作的底層邏輯、網址、協定與角色分工', icon: '🏛️' },
+      { id: 'design',   num: 'Ch.02', title: '設計原則與方法', desc: '版面排版、視覺心理、互動體驗與轉化策略', icon: '🎨' },
+      { id: 'frontend', num: 'Ch.03', title: '前端技術與框架', desc: '打造使用者看得到、點得到的畫面與互動引擎', icon: '⚡' },
+      { id: 'backend',  num: 'Ch.04', title: '後端技術與資料庫', desc: '處理商業邏輯、會員驗證與資料儲存的幕後大腦', icon: '🗄️' },
+      { id: 'tools',    num: 'Ch.05', title: '設計工具與元件庫', desc: '設計師繪製介面稿與套用現成設計系統的利器', icon: '🛠️' },
+      { id: 'perf',     num: 'Ch.06', title: '效能、安全與維運', desc: '讓網站跑得快、防駭客、版本控管與雲端上線', icon: '🚀' },
+      { id: 'ai',       num: 'Ch.07', title: 'AI 與現代開發架構', desc: '2026 年 Vibe Coding、AI 代理與雲端新架構必懂名詞', icon: '🤖' }
+    ];
+
+    // =========================================================================
+    // 2. 完整 136 個詞條資料庫 (含原檔 100 詞條 + 36 現代增訂詞條)
+    // =========================================================================
+    const TERMS = [
+      // ==================== Ch.01 基礎概念 (24) ====================
+      { id: 1, cat: 'basic', en: 'HTML', zh: '超文本標記語言', full: 'HyperText Markup Language', isNew: false,
+        def: '構成所有網頁最基礎的語言，用來定義網頁的結構與內容，例如哪裡是標題、段落、圖片、連結或按鈕。',
+        analogy: '就像蓋房子時的「鋼筋水泥骨架」，決定了客廳、房間和門窗的位置。', tags: ['CSS', 'JavaScript', 'DOM'] },
+      { id: 2, cat: 'basic', en: 'CSS', zh: '層疊樣式表', full: 'Cascading Style Sheets', isNew: false,
+        def: '負責控制網頁的外觀與排版，包括顏色、字體大小、間距、陰影、圓角，以及在不同螢幕尺寸下的排列方式。',
+        analogy: '就像房子的「室內裝潢與油漆」，讓毛胚屋變得美觀有設計感。', tags: ['HTML', 'Tailwind CSS', 'Flexbox'] },
+      { id: 3, cat: 'basic', en: 'JavaScript', zh: '網頁互動程式語言', full: 'JavaScript (JS)', isNew: false,
+        def: '讓網頁「活起來」的程式語言。舉凡點擊按鈕彈出視窗、輪播圖切換、表單即時驗證或向後端抓資料，都靠它實現。',
+        analogy: '就像房子裡的「水電與智慧家電」，按開關就會亮燈、感應就會自動開門。', tags: ['TypeScript', 'React.js', 'ES6+'] },
+      { id: 4, cat: 'basic', en: 'HTTP', zh: '超文本傳輸協定', full: 'HyperText Transfer Protocol', isNew: false,
+        def: '瀏覽器與網站伺服器之間溝通的「共通語言規則」，規定了請求網頁資料與回傳結果的標準格式。',
+        analogy: '就像寄信時的「郵政格式規範」，寫清楚收件地址與內容，郵局才知道怎麼送達。', tags: ['HTTPS', 'API', 'REST API'] },
+      { id: 5, cat: 'basic', en: 'HTTPS', zh: '安全超文本傳輸協定', full: 'HyperText Transfer Protocol Secure', isNew: false,
+        def: 'HTTP 的加密升級版，在傳輸過程加上 SSL/TLS 加密保護，防止帳號密碼或信用卡號在中途被駭客竊聽。',
+        analogy: '把原本透明的明信片裝進「上鎖的防盜保險箱」寄送，只有收件人能打開。', tags: ['HTTP', 'SSL證書'] },
+      { id: 6, cat: 'basic', en: 'URL', zh: '統一資源定位器（網址）', full: 'Uniform Resource Locator', isNew: false,
+        def: '網路上任何一個網頁、圖片或檔案的專屬完整地址，輸入網址就能準確找到對應資源。',
+        analogy: '就像實體世界的「完整郵寄地址」，包含縣市、街道、門牌與樓層。', tags: ['域名', 'DNS', 'HTTP'] },
+      { id: 7, cat: 'basic', en: 'DNS', zh: '域名系統', full: 'Domain Name System', isNew: false,
+        def: '負責把人類好記的英文網址（如 google.com）翻譯成電腦看得懂的數字 IP 位址的系統。',
+        analogy: '網際網路的「電話簿」，你只要找「小明」，手機就會幫你撥打對應的電話號碼。', tags: ['IP地址', '域名', 'Cloudflare'] },
+      { id: 8, cat: 'basic', en: 'IP Address', zh: 'IP 地址', full: 'Internet Protocol Address', isNew: false,
+        def: '每一台連上網路的電腦或伺服器所擁有的專屬數字編號（例如 142.250.196.78），用於辨識身分與定位。',
+        analogy: '網路世界的「經緯度座標」或「身分證字號」，讓資料知道要傳給哪一台機器。', tags: ['DNS', '伺服器'] },
+      { id: 9, cat: 'basic', en: 'Domain Name', zh: '域名（網域名稱）', full: 'Domain Name', isNew: false,
+        def: '網站專屬的品牌名稱地址（如 apple.com），需向網域商按年租用，方便使用者記憶與搜尋。',
+        analogy: '就像實體店面的「招牌與門牌號」，好記的域名能大幅提升品牌信任感。', tags: ['URL', 'DNS', 'Web Hosting'] },
+      { id: 10, cat: 'basic', en: 'SEO', zh: '搜尋引擎優化', full: 'Search Engine Optimization', isNew: false,
+        def: '透過優化網站結構、載入速度、標題關鍵字與優質內容，讓網站在 Google 等搜尋引擎獲得更高自然排名的技術。',
+        analogy: '幫實體店面挑選「黃金地段＋清楚招牌」，讓路過找商品的客人第一眼就看到你。', tags: ['SSR', 'Core Web Vitals', 'Lighthouse'] },
+      { id: 11, cat: 'basic', en: 'UX', zh: '使用者體驗', full: 'User Experience', isNew: false,
+        def: '關注使用者從進入網站、尋找資訊到完成目標（如結帳）整個過程中的「順暢度、效率與心理感受」。',
+        analogy: '餐廳的「動線規劃與服務流程」：點餐順不順手、上菜快不快、結帳方不方便。', tags: ['UI', '可用性測試', '用戶流程'] },
+      { id: 12, cat: 'basic', en: 'UI', zh: '使用者介面', full: 'User Interface', isNew: false,
+        def: '使用者在螢幕上直接看到並操作的所有視覺元素，包含按鈕、選單、配色、圖示與字體排版。',
+        analogy: '餐廳的「菜單設計、餐具質感與店內裝潢風格」，決定給人的第一眼視覺印象。', tags: ['UX', 'Figma', '視覺設計'] },
+      { id: 13, cat: 'basic', en: 'Frontend', zh: '前端開發', full: 'Frontend Development', isNew: false,
+        def: '負責開發使用者在瀏覽器裡「看得到、點得到」的所有畫面與互動功能，核心技術為 HTML、CSS、JavaScript。',
+        analogy: '餐廳的「外場與裝潢」，直接面對客人並提供良好的視覺與互動體驗。', tags: ['後端開發', 'React.js', 'Tailwind CSS'] },
+      { id: 14, cat: 'basic', en: 'Backend', zh: '後端開發', full: 'Backend Development', isNew: false,
+        def: '負責在伺服器端運作的邏輯，包含會員登入驗證、處理金流訂單、讀寫資料庫與保護系統安全。',
+        analogy: '餐廳的「內場廚房與會計室」，客人看不到，但負責備料、出餐與管帳。', tags: ['前端開發', 'API', 'SQL'] },
+      { id: 15, cat: 'basic', en: 'Full-Stack', zh: '全端開發', full: 'Full-Stack Development', isNew: false,
+        def: '同時具備前端畫面開發、後端伺服器邏輯與資料庫設計的能力，能獨立完成一個完整的網站專案。',
+        analogy: '一人餐廳的「全能老闆」，從裝潢點餐、進廚房炒菜到結帳管帳全都能一手包辦。', tags: ['前端開發', '後端開發', 'Next.js'] },
+      { id: 16, cat: 'basic', en: 'API', zh: '應用程式介面', full: 'Application Programming Interface', isNew: false,
+        def: '不同軟體或前後端之間用來交換資料的標準窗口。例如網站串接綠界金流或 Google 地圖，就是呼叫對方的 API。',
+        analogy: '餐廳裡的「服務生」，負責把客人（前端）的點單傳給廚房（後端），再把做好的菜端出來。', tags: ['REST API', 'GraphQL', 'Webhook'] },
+      { id: 17, cat: 'basic', en: 'Web Hosting', zh: '網頁託管（虛擬主機）', full: 'Web Hosting Service', isNew: false,
+        def: '租用網路服務商全天候開機的電腦空間，用來存放網站的程式碼與圖片，讓全球訪客 24 小時都能連線瀏覽。',
+        analogy: '向房東「租一間實體店面空間」，把你的商品擺進去才能對外營業。', tags: ['Vercel / Netlify', '伺服器', '域名'] },
+      { id: 18, cat: 'basic', en: 'CDN', zh: '內容分發網路', full: 'Content Delivery Network', isNew: false,
+        def: '將網站的圖片、影音等靜態檔案預先複製到全球各地的節點伺服器，讓訪客就近下載，大幅加快開啟速度。',
+        analogy: '像連鎖超商在「全台各地設分店倉庫」，客人不用跑到總倉，在家樓下就能立刻拿到貨。', tags: ['Cloudflare', '快取', '圖片優化'] },
+      { id: 19, cat: 'basic', en: 'SSL Certificate', zh: 'SSL 安全憑證', full: 'Secure Sockets Layer / TLS Certificate', isNew: false,
+        def: '安裝在網站伺服器上的數位身分證，用來驗證網站真實性並開啟 HTTPS 加密連線（網址列會出現鎖頭圖示）。',
+        analogy: '政府核發的「合法營業執照與防偽標章」，證明這家店不是詐騙冒牌貨。', tags: ['HTTPS', 'Cloudflare'] },
+      { id: 20, cat: 'basic', en: 'Browser', zh: '瀏覽器', full: 'Web Browser (Chrome / Safari / Edge)', isNew: false,
+        def: '使用者用來開啟與檢視網頁的軟體，負責下載 HTML/CSS/JS 程式碼並即時渲染成視覺畫面。',
+        analogy: '就像「電影放映機」，把底片（程式碼）即時投影成我們眼前的動態畫面。', tags: ['HTML', 'DOM', 'CSR'] },
+      { id: 21, cat: 'basic', en: 'Cookie & LocalStorage', zh: '瀏覽器暫存資料', full: 'Browser Storage Mechanisms', isNew: true,
+        def: '網站在使用者瀏覽器中留下的小型資料檔，用來記住「已登入狀態」、「購物車商品」或「夜間模式偏好」。',
+        analogy: '就像你去熟客餐廳寄放的「個人專屬餐具盒與會員卡」，下次來不用重新報名字。', tags: ['JWT', '瀏覽器', '快取'] },
+      { id: 22, cat: 'basic', en: 'Cache', zh: '快取機制', full: 'Web / Server Caching', isNew: true,
+        def: '將常用或計算過的資料暫存在高速讀取區，下次有人請求時直接給出備份，省去重複下載或運算的時間。',
+        analogy: '把最常查的筆記「貼在書桌前的便利貼」，不用每次都翻箱倒櫃找課本。', tags: ['CDN', 'Redis', 'PageSpeed Insights'] },
+      { id: 23, cat: 'basic', en: 'Server', zh: '伺服器', full: 'Web / Application Server', isNew: true,
+        def: '一台全年無休、沒有接螢幕的高效能電腦，專門用來接收來自世界各地瀏覽器的請求並回傳網頁與資料。',
+        analogy: '24 小時不打烊的「自動化中央工廠」，隨時待命處理客人的訂單需求。', tags: ['Web Hosting', 'Load Balancer', 'Serverless'] },
+      { id: 24, cat: 'basic', en: 'Static vs Dynamic', zh: '靜態與動態網頁', full: 'Static & Dynamic Web Pages', isNew: true,
+        def: '靜態網頁內容固定（每個人看到都一樣，載入極快）；動態網頁會依登入者或資料庫內容即時生成不同畫面（如電商後台）。',
+        analogy: '靜態網頁像「印好的紙本傳單」，動態網頁像「會依你的名字客製化印製的專屬帳單」。', tags: ['SSR', 'CMS', 'Vercel / Netlify'] },
+
+      // ==================== Ch.02 設計原則與方法 (24) ====================
+      { id: 25, cat: 'design', en: 'RWD', zh: '響應式網頁設計', full: 'Responsive Web Design', isNew: false,
+        def: '使用同一套程式碼，讓網頁版面能像水一樣依據螢幕寬度（電腦、平板、手機）自動伸縮重排，提供最佳閱讀體驗。',
+        analogy: '像「液體倒進不同形狀的杯子」，無論是大碗還是小杯都能完美貼合不溢出。', tags: ['自適應設計', '移動優先設計', 'CSS Grid'] },
+      { id: 26, cat: 'design', en: 'AWD', zh: '自適應網頁設計', full: 'Adaptive Web Design', isNew: false,
+        def: '預先針對特定幾種裝置尺寸（如手機版、電腦版）設計多套獨立版面，偵測到使用者裝置後直接切換對應版本。',
+        analogy: '像衣服分成「S、M、L 固定尺碼」，偵測你的身形後直接拿對應尺寸給你穿。', tags: ['響應式設計', '移動優先設計'] },
+      { id: 27, cat: 'design', en: 'Parallax Scrolling', zh: '視差滾動', full: 'Parallax Scrolling Effect', isNew: false,
+        def: '捲動網頁時，讓背景圖層與前景文字以「不同速度」移動，創造出立體景深與沉浸式的說故事視覺效果。',
+        analogy: '坐火車看窗外時，近處的電線桿飛快掠過，遠處的山脈卻緩慢移動的立體感。', tags: ['微交互', '視覺設計'] },
+      { id: 28, cat: 'design', en: 'Grid System', zh: '網格系統', full: 'Layout Grid System (如 12 欄網格)', isNew: false,
+        def: '用看不見的水平與垂直輔助線將版面切分成整齊的欄位（最常見為 12 欄），確保文字與圖片對齊、比例和諧。',
+        analogy: '就像寫書法或畫建築圖用的「九宮格稿紙」，讓整體排版井然有序不凌亂。', tags: ['CSS Grid', 'Bootstrap', '卡片設計'] },
+      { id: 29, cat: 'design', en: 'Whitespace', zh: '留白（負空間）', full: 'Whitespace / Negative Space（原檔譯作白平衡）', isNew: false,
+        def: '刻意在文字、圖片與區塊之間保留空白呼吸空間（不一定是白色），能大幅降低視覺壓迫感、凸顯重點並提升高級感。',
+        analogy: '像「精品專櫃或美術館的展間」，商品周圍留出足夠空間，反而更顯得珍貴好逛。', tags: ['視覺層次', '視覺設計'] },
+      { id: 30, cat: 'design', en: 'Visual Hierarchy', zh: '視覺層次', full: 'Visual Hierarchy', isNew: false,
+        def: '透過字體大小、粗細、色彩對比與位置安排，有意識地引導使用者的眼睛先看主標題、再看副標、最後點擊按鈕。',
+        analogy: '報紙頭版用「超大粗黑標題」抓眼球，再用小字寫內文，讓你 3 秒內抓到重點。', tags: ['留白', 'F字型佈局', '行動呼籲'] },
+      { id: 31, cat: 'design', en: 'Usability Testing', zh: '可用性測試', full: 'Usability Testing', isNew: false,
+        def: '在網站正式上線前，邀請真實目標使用者實際操作，觀察他們在哪個步驟卡關或猶豫，藉此修正設計盲點。',
+        analogy: '新餐廳開幕前的「親友試營運」，親自觀察客人在點餐或找廁所時會不會迷路。', tags: ['UX', '原型設計', '用戶流程'] },
+      { id: 32, cat: 'design', en: 'Micro-interactions', zh: '微交互（微互動）', full: 'Micro-interactions', isNew: false,
+        def: '使用者操作介面時細微的動態回饋，例如按愛心時彈跳變色、按鈕懸停微微上浮、輸入錯誤時輸入框輕輕搖晃。',
+        analogy: '按電梯按鈕時「亮起燈光並發出滴一聲」，讓你知道系統有確實收到你的指令。', tags: ['UX', 'Lottie', 'Framer'] },
+      { id: 33, cat: 'design', en: 'Accessibility (a11y)', zh: '無障礙設計（可訪問性）', full: 'Web Accessibility (a11y)', isNew: false,
+        def: '確保視障、聽障、色弱或行動不便的使用者也能順利瀏覽網站，例如提供高文字對比度、圖片替代文字(Alt)與鍵盤操作支援。',
+        analogy: '建築物必備的「無障礙坡道與導盲磚」，不只幫到身心障礙者，推嬰兒車的人也能受惠。', tags: ['UX', 'Lighthouse', 'HTML'] },
+      { id: 34, cat: 'design', en: 'Mobile First', zh: '行動優先設計', full: 'Mobile First Design', isNew: false,
+        def: '設計網站時先從「手機小螢幕」開始規劃最精簡核心的功能與版面，確認好用後再逐步擴充成平板與電腦大螢幕版本。',
+        analogy: '出國打包先裝「登機箱必備品」，空間夠大再慢慢加東西，避免塞滿一堆用不到的雜物。', tags: ['響應式設計', 'UX', '首屏內容'] },
+      { id: 35, cat: 'design', en: 'Conversion Rate', zh: '頁面轉化率', full: 'Conversion Rate (CVR)', isNew: false,
+        def: '造訪網站的訪客中，實際完成預期商業目標（例如下單購買、填寫報價單、註冊會員）的百分比。',
+        analogy: '走進店裡逛街的 100 位客人中，最後實際走到櫃檯結帳的人數比例。', tags: ['行動呼籲', 'UX', '首屏內容'] },
+      { id: 36, cat: 'design', en: 'Information Architecture', zh: '資訊架構', full: 'Information Architecture (IA)', isNew: false,
+        def: '規劃整個網站的分類邏輯、選單層級與內容組織方式，讓使用者憑直覺就能快速找到想看的資訊。',
+        analogy: '大型圖書館或超市的「分區貨架與走道標示」，讓你想買牛奶時一眼就知道要去冷藏區。', tags: ['用戶流程', '線框稿', '麵包屑導覽'] },
+      { id: 37, cat: 'design', en: 'Visual Design', zh: '視覺設計', full: 'Visual Design', isNew: false,
+        def: '運用色彩學、字體排版、插畫、攝影與品牌識別系統，塑造網站獨特的美學風格與專業信任感。',
+        analogy: '品牌的「外在氣質與穿搭品味」，決定了這家店看起來像平價量販還是高質感選物店。', tags: ['UI', '視覺層次', '設計系統'] },
+      { id: 38, cat: 'design', en: 'F-Pattern Layout', zh: 'F 字型佈局', full: 'F-Shaped Reading Pattern', isNew: false,
+        def: '根據眼動儀研究，使用者閱讀文字密集網頁（如部落格、新聞列表）時，視線會呈「F 字型」先掃頂部再沿左側往下看。',
+        analogy: '把最重要的標題與關鍵字放在「左上角與每一段開頭」，最符合人類快速掃描的本能。', tags: ['Z字型佈局', '視覺層次'] },
+      { id: 39, cat: 'design', en: 'Z-Pattern Layout', zh: 'Z 字型佈局', full: 'Z-Shaped Reading Pattern', isNew: false,
+        def: '適用於圖片多、文字精簡的形象頁或登陸頁（Landing Page），視線會從左上 Logo 掃到右上選單，斜切過主視覺最後停在右下按鈕。',
+        analogy: '像海報一樣用對角線引導視線，把「立即購買」按鈕放在終點右下角效果最好。', tags: ['F字型佈局', '行動呼籲', '首屏內容'] },
+      { id: 40, cat: 'design', en: 'User Flow', zh: '用戶流程', full: 'User Flow / User Journey', isNew: false,
+        def: '描繪使用者從進站到達成目標所經過的每一個步驟與分支（例如：首頁 → 選商品 → 客製化 → 購物車 → 付款完成）。',
+        analogy: '遊樂園的「動線地圖」，確保遊客從買票、排隊到玩完設施的路線順暢不打結。', tags: ['UX', '資訊架構', '線框稿'] },
+      { id: 41, cat: 'design', en: 'Card Design', zh: '卡片式設計', full: 'Card-Based UI Design', isNew: false,
+        def: '將一組相關資訊（如商品圖、名稱、價格）包在獨立的矩形區塊內，方便在手機與電腦版面中自由排列與點擊。',
+        analogy: '就像一張張整齊排開的「名片或撲克牌」，資訊獨立清楚，一眼就能快速比對。', tags: ['網格系統', '響應式設計', 'Tailwind CSS'] },
+      { id: 42, cat: 'design', en: 'Infinite Scrolling', zh: '無限滾動加載', full: 'Infinite Scrolling', isNew: false,
+        def: '使用者滑到頁面底部時，系統自動載入下一批內容（如 IG、Threads），無需手動點擊「下一頁」按鈕。',
+        analogy: '像「迴轉壽司」一樣源源不絕送上新菜，適合讓人沉浸式刷內容，但較不利於找特定頁尾資訊。', tags: ['Lazy Loading', 'UX'] },
+      { id: 43, cat: 'design', en: 'Above the Fold', zh: '首屏內容（摺疊線以上）', full: 'Above the Fold', isNew: false,
+        def: '使用者打開網頁「還沒開始往下滑動」之前，第一眼在螢幕上看到的區域，是決定訪客要不要留下來的黃金 3 秒。',
+        analogy: '實體報紙對折擺在報攤時「露在最上半部的頭版」，必須放上最吸睛的主標與重點。', tags: ['頁面轉化率', '行動呼籲', '視覺層次'] },
+      { id: 44, cat: 'design', en: 'Wireframe', zh: '線框稿', full: 'Wireframe', isNew: true,
+        def: '網站設計初期的黑白低保真草圖，不含配色與美圖，只用方框與線條確認頁面有哪些功能與區塊配置。',
+        analogy: '室內設計師動工前的「黑白平面配置圖」，先確認沙發和電視擺哪裡，再來挑油漆顏色。', tags: ['原型設計', '資訊架構', 'Figma'] },
+      { id: 45, cat: 'design', en: 'Prototype', zh: '互動原型', full: 'Interactive Prototype', isNew: true,
+        def: '還沒真正寫程式碼前，用設計工具做出「可以點擊跳轉、模擬真實操作」的半成品模型，方便團隊與客戶確認手感。',
+        analogy: '建案蓋好前的「實品樣品屋」，還沒灌水泥前就能先走進去體驗空間與動線。', tags: ['線框稿', '可用性測試', 'Figma'] },
+      { id: 46, cat: 'design', en: 'CTA', zh: '行動呼籲按鈕', full: 'Call to Action', isNew: true,
+        def: '頁面上用來引導使用者採取下一步行動的高對比按鈕或連結，例如「立即免費試用」、「加入購物車」、「索取報價」。',
+        analogy: '百貨專櫃前最顯眼的「結帳指示牌」，明確告訴客人接下來該按哪裡。', tags: ['頁面轉化率', '首屏內容', '視覺層次'] },
+      { id: 47, cat: 'design', en: 'Design System', zh: '設計系統', full: 'Design System', isNew: true,
+        def: '一套完整的品牌設計規範與可重複使用元件庫，統一規範全站的色票、字體、間距、按鈕狀態與程式碼標準。',
+        analogy: '樂高積木的「官方零件規格書」，確保不同設計師與工程師拼出來的頁面風格完全一致。', tags: ['Material Design', 'Ant Design', 'shadcn/ui'] },
+      { id: 48, cat: 'design', en: 'Breadcrumb', zh: '麵包屑導覽', full: 'Breadcrumb Navigation', isNew: true,
+        def: '顯示在網頁上方的層級路徑列（如：首頁 > 商品分類 > 客製化鑰匙圈），讓使用者知道自己目前身在網站哪一層並快速返回。',
+        analogy: '童話故事《糖果屋》裡沿途灑下的麵包屑，讓你隨時能順著足跡安全退回上一層。', tags: ['資訊架構', 'SEO', 'UX'] },
+
+      // ==================== Ch.03 前端技術與框架 (26) ====================
+      { id: 49, cat: 'frontend', en: 'Bootstrap', zh: '老牌前端 UI 框架', full: 'Bootstrap CSS Framework', isNew: false,
+        def: '歷史悠久且普及的開源前端框架，內建許多現成按鈕、導覽列、彈跳視窗與 12 欄網格系統，能快速拼出響應式網站。',
+        analogy: '像「成套的標準化辦公家具」，買來直接擺就能用，速度快但容易跟別人長得像。', tags: ['Tailwind CSS', '網格系統', 'CSS'] },
+      { id: 50, cat: 'frontend', en: 'Tailwind CSS', zh: '實用優先 CSS 框架', full: 'Tailwind CSS', isNew: false,
+        def: '目前最主流的現代 CSS 框架，直接在 HTML 標籤寫簡短代號（如 bg-blue-500、rounded-lg）即可快速切版，極度適合客製化與 AI 寫程式。',
+        analogy: '像「隨撕隨貼的萬能樣式貼紙」，不用另外開 CSS 檔，邊寫結構邊貼樣式超快速。', tags: ['CSS', 'shadcn/ui', 'React.js'] },
+      { id: 51, cat: 'frontend', en: 'SASS / SCSS', zh: 'CSS 預處理器', full: 'Syntactically Awesome Style Sheets', isNew: false,
+        def: '讓原本功能較陽春的 CSS 擁有「變數、巢狀結構、函式」等進階寫法，寫完後再編譯成瀏覽器看得懂的標準 CSS。',
+        analogy: '幫純手工剪紙加上「複製貼上與模具功能」，管理大型網站的樣式表更輕鬆。', tags: ['CSS', 'LESS', 'Vite'] },
+      { id: 52, cat: 'frontend', en: 'LESS', zh: '動態樣式表預處理器', full: 'Leaner Style Sheets', isNew: false,
+        def: '與 SASS 類似的 CSS 預處理器，提供變數與混入（Mixin）功能，曾廣泛用於 Ant Design 等知名元件庫的樣式開發。',
+        analogy: '另一品牌的「CSS 強化工具箱」，目標與 SASS 相同，都是讓樣式程式碼更好維護。', tags: ['SASS / SCSS', 'CSS', 'Ant Design'] },
+      { id: 53, cat: 'frontend', en: 'Flexbox', zh: '彈性盒子佈局', full: 'CSS Flexible Box Layout', isNew: false,
+        def: 'CSS 內建的一維排版神器，專門處理「單一水平列」或「單一垂直欄」內的元素對齊、置中與自動分配剩餘空間。',
+        analogy: '像「彈力伸縮書架」，書本增減時會自動幫你置中對齊或均分空隙。', tags: ['CSS Grid', 'CSS', '響應式設計'] },
+      { id: 54, cat: 'frontend', en: 'CSS Grid', zh: 'CSS 網格佈局', full: 'CSS Grid Layout', isNew: false,
+        def: 'CSS 內建的二維排版系統，能同時精準控制「橫列（Row）」與「直欄（Column）」，適合打造複雜的雜誌或儀表板版面。',
+        analogy: '像「Excel 試算表或便當分隔盒」，可以輕鬆做出跨兩欄、跨兩列的精細排版。', tags: ['Flexbox', '網格系統', '響應式設計'] },
+      { id: 55, cat: 'frontend', en: 'jQuery', zh: '經典 JS 函式庫', full: 'jQuery', isNew: false,
+        def: '早期統治網頁界的 JavaScript 工具庫，大幅簡化了選取網頁元素與動畫操作；現今新專案多改用 React/Vue，但許多老網站仍在使用。',
+        analogy: '網頁界的「經典瑞士刀」，在瀏覽器標準混亂的年代立下大功，如今多見於維護舊系統。', tags: ['JavaScript', 'DOM'] },
+      { id: 56, cat: 'frontend', en: 'React.js', zh: '主流前端元件函式庫', full: 'React (by Meta)', isNew: false,
+        def: '由 Meta 開發、全球市佔最高的前端元件庫。將網頁拆成獨立「元件（Component）」，當背後資料變動時自動高效更新局部畫面。',
+        analogy: '像「樂高積木系統」，按鈕、購物車、預覽框都是獨立積木，修改其中一塊不影響整頁。', tags: ['Next.js', 'Vue.js', 'SPA'] },
+      { id: 57, cat: 'frontend', en: 'Vue.js', zh: '漸進式前端框架', full: 'Vue.js', isNew: false,
+        def: '語法簡潔、貼近傳統 HTML 與 JS 的熱門前端框架，學習曲線平緩且中文文件完善，在亞洲與中小型專案非常受歡迎。',
+        analogy: '像「操作超直覺的智慧微單眼」，新手很容易上手，又能拍出專業級作品。', tags: ['React.js', 'Nuxt.js', 'Angular'] },
+      { id: 58, cat: 'frontend', en: 'Angular', zh: '企業級全功能前端框架', full: 'Angular (by Google)', isNew: false,
+        def: '由 Google 維護的大型前端框架，強制搭配 TypeScript 並內建完整路由、表單與測試工具，規範嚴謹，常見於銀行與大型企業。',
+        analogy: '像「重裝甲全配休旅車」，原廠把所有配備與規範都訂好了，適合數十人大型團隊協作。', tags: ['TypeScript', 'React.js', 'Vue.js'] },
+      { id: 59, cat: 'frontend', en: 'Next.js', zh: 'React 全端元框架', full: 'Next.js (by Vercel)', isNew: false,
+        def: '建立在 React 之上的現代全端框架，補足純 React 缺乏的網址路由、SEO 優化（SSR）與後端 API 功能，是目前 AI 開發網站的首選組合。',
+        analogy: '如果 React 是「引擎與零件」，Next.js 就是「完整組裝好、能直接合法上路的整台車」。', tags: ['React.js', 'SSR', 'Vercel / Netlify'] },
+      { id: 60, cat: 'frontend', en: 'Nuxt.js', zh: 'Vue 全端元框架', full: 'Nuxt.js', isNew: false,
+        def: 'Vue.js 生態系中的 Next.js 對應框架，提供伺服器端渲染（SSR）、自動化路由與 SEO 優化，讓 Vue 開發者也能輕鬆做全端網站。',
+        analogy: 'Vue 陣營的「全配精裝屋」，幫你把 SEO、頁面切換與效能優化一次打包做好。', tags: ['Vue.js', 'Next.js', 'SSR'] },
+      { id: 61, cat: 'frontend', en: 'Node.js', zh: '伺服器端 JS 執行環境', full: 'Node.js', isNew: false,
+        def: '讓原本只能在瀏覽器裡跑的 JavaScript，也能在電腦本機與伺服器上執行，開啟了「用同一種語言寫前後端」的時代。',
+        analogy: '讓只會開市區轎車（前端）的司機，現在也能直接開大型貨車（後端與工具鏈）。', tags: ['JavaScript', 'Express.js', 'Vite'] },
+      { id: 62, cat: 'frontend', en: 'Webpack', zh: '模組打包工具', full: 'Webpack', isNew: false,
+        def: '經典的前端建置工具，負責把專案中數百個 JS、CSS、圖片檔案翻譯、壓縮並打包成瀏覽器能高效讀取的最終檔案。',
+        analogy: '出貨前的「自動化打包產線」，把散落一地的零件裝箱封膜，方便貨車一次運送。', tags: ['Vite', '代碼拆分', 'Minify'] },
+      { id: 63, cat: 'frontend', en: 'Vite', zh: '次世代極速建置工具', full: 'Vite (法語：快速)', isNew: false,
+        def: '現代最受歡迎的前端開發與打包工具，啟動與熱更新（改程式立刻看畫面）速度快到幾乎零延遲，正迅速取代傳統 Webpack。',
+        analogy: '像「高鐵」取代舊式火車，你一按下儲存鍵，瀏覽器畫面不到 0.1 秒就同步更新。', tags: ['Webpack', 'React.js', 'Vue.js'] },
+      { id: 64, cat: 'frontend', en: 'ES6+', zh: '現代 JavaScript 語法標準', full: 'ECMAScript 2015 and Beyond', isNew: false,
+        def: '從 2015 年起大幅革新 JavaScript 的現代語法標準（引入箭頭函式、let/const、async/await 等），讓程式碼更簡潔易讀。',
+        analogy: '就像將艱澀的「文言文」全面改版成好寫又好懂的「現代白話文」。', tags: ['JavaScript', 'TypeScript'] },
+      { id: 65, cat: 'frontend', en: 'TypeScript', zh: '強型別 JavaScript', full: 'TypeScript (TS)', isNew: false,
+        def: '由微軟開發的 JavaScript 超集，加上了「型別檢查」防呆機制（例如規定價格只能是數字），在寫程式當下就能提前揪出低級錯誤。',
+        analogy: '幫程式碼加上「防呆防錯卡榫」，插錯孔立刻亮紅燈提醒，AI 協作時特別能減少改壞。', tags: ['JavaScript', 'React.js', 'Next.js'] },
+      { id: 66, cat: 'frontend', en: 'PWA', zh: '漸進式網頁應用', full: 'Progressive Web App', isNew: false,
+        def: '讓網頁具備類似原生手機 App 的體驗：可以加到手機桌面產生圖示、全螢幕開啟、離線瀏覽，甚至接收推播通知，且免上架 App Store。',
+        analogy: '披著「手機 App 外衣」的超級網頁，不用下載安裝包就能享受近似 App 的流暢感。', tags: ['Service Worker', 'SPA'] },
+      { id: 67, cat: 'frontend', en: 'Service Worker', zh: '瀏覽器背景服務腳本', full: 'Service Worker', isNew: false,
+        def: '獨立於網頁畫面之外、在瀏覽器背景默默執行的腳本，是實現 PWA 離線快取、背景資料同步與推播通知的核心引擎。',
+        analogy: '住在瀏覽器裡的「隱形管家」，就算網路突然斷線，他也能從儲藏室拿出備份頁面給你看。', tags: ['PWA', '快取'] },
+      { id: 68, cat: 'frontend', en: 'DOM', zh: '文件物件模型', full: 'Document Object Model', isNew: false,
+        def: '瀏覽器讀取 HTML 後，在記憶體中建立的一棵「節點樹狀結構」，JavaScript 就是透過操作 DOM 來動態改變畫面上的文字與樣式。',
+        analogy: '像網頁的「家族族譜樹」，程式可以順著樹枝找到某個按鈕，並幫它換顏色或文字。', tags: ['HTML', 'JavaScript', 'React.js'] },
+      { id: 69, cat: 'frontend', en: 'Canvas', zh: 'HTML5 畫布元素', full: 'HTML5 <canvas> Element', isNew: false,
+        def: 'HTML5 提供的像素級繪圖區塊，讓 JavaScript 能直接在網頁上即時畫圖、做圖片裁切、製作 2D 遊戲、客製化商品預覽與數據圖表。',
+        analogy: '網頁裡的一塊「數位電子畫板」，所有筆觸、文字疊加與即時合成都在上面完成。', tags: ['SVG', 'Three.js / WebGL'] },
+      { id: 70, cat: 'frontend', en: 'SPA', zh: '單頁式應用程式', full: 'Single Page Application', isNew: true,
+        def: '整個網站只載入一次外殼，切換分頁時只向後端抓資料並局部抽換畫面，完全不會整頁白屏閃爍，操作手感極度絲滑。',
+        analogy: '像「數位電子書閱讀器」，外框不動，只瞬間抽換螢幕中間的文字內容。', tags: ['React.js', 'CSR', 'SSR'] },
+      { id: 71, cat: 'frontend', en: 'SSR', zh: '伺服器端渲染', full: 'Server-Side Rendering', isNew: true,
+        def: '使用者輸入網址時，先由伺服器把完整 HTML 畫面組裝好再傳給瀏覽器。優點是首屏顯示快，且 Google 爬蟲能完整讀到內容，極利於 SEO。',
+        analogy: '餐廳廚房「先幫你把餐點擺盤做好」再端上桌，你一拿到就能直接開動。', tags: ['Next.js', 'CSR', 'SEO'] },
+      { id: 72, cat: 'frontend', en: 'CSR', zh: '客戶端渲染', full: 'Client-Side Rendering', isNew: true,
+        def: '伺服器只先傳一個空白外殼與 JS 檔，由使用者的瀏覽器自己去抓資料並畫出畫面。適合互動複雜的後台系統，但首次載入稍慢。',
+        analogy: '給你一盒「IKEA 家具零件與說明書」，由你（瀏覽器）在現場自己組裝起來。', tags: ['SSR', 'SPA', 'React.js'] },
+      { id: 73, cat: 'frontend', en: 'SVG', zh: '可縮放向量圖形', full: 'Scalable Vector Graphics', isNew: true,
+        def: '用數學公式描述線條與形狀的圖片格式，無論放大幾百倍都絕對不會模糊出現鋸齒，且檔案極小，最適合 Logo、圖示與印刷匯出。',
+        analogy: '像「建築設計向量檔」，就算印成大樓外牆巨幅帆布依然銳利清晰。', tags: ['Illustrator', '圖片優化', 'Canvas'] },
+      { id: 74, cat: 'frontend', en: 'Three.js / WebGL', zh: '網頁 3D 繪圖引擎', full: 'Three.js & Web Graphics Library', isNew: true,
+        def: '讓瀏覽器能呼叫顯示卡算力，直接呈現可 360 度旋轉、打光與互動的 3D 模型（如 3D 車款展間、立體客製化商品預覽）。',
+        analogy: '把「3D 遊戲引擎」直接搬進網頁裡，免下載軟體就能在瀏覽器賞車或看立體商品。', tags: ['Canvas', 'JavaScript'] },
+
+      // ==================== Ch.04 後端技術與資料庫 (24) ====================
+      { id: 75, cat: 'backend', en: 'PHP', zh: '經典網頁後端語言', full: 'PHP: Hypertext Preprocessor', isNew: false,
+        def: '專為網頁開發打造的伺服器端程式語言，歷史悠久且市佔極高，全球超過 40% 的網站（包含 WordPress）底層皆由 PHP 驅動。',
+        analogy: '網頁界最長青的「萬能老牌工匠」，雖然資歷老，但穩定可靠且到處都請得到人維護。', tags: ['Laravel', 'CMS', 'MySQL'] },
+      { id: 76, cat: 'backend', en: 'Python', zh: '高可讀性全能程式語言', full: 'Python', isNew: false,
+        def: '語法簡潔如英文般易懂，不僅能用來寫網站後端，更是當今「AI 人工智慧、數據分析與自動化爬蟲」領域的絕對霸主。',
+        analogy: '像「樂高電動馬達核心」，寫起來簡單，而且外掛零件（套件）多到數不清。', tags: ['Django', 'Flask', 'AI IDE'] },
+      { id: 77, cat: 'backend', en: 'Ruby on Rails', zh: '高效率全端開發框架', full: 'Ruby on Rails (RoR)', isNew: false,
+        def: '基於 Ruby 語言的經典框架，強調「慣例優於設定」，能用極少程式碼快速搭建電商與社群平台（Shopify、GitHub 早期皆以此打造）。',
+        analogy: '像「快速預鑄屋工法」，照著框架的標準規則走，幾天就能把整棟房子蓋好。', tags: ['Django', 'Laravel'] },
+      { id: 78, cat: 'backend', en: 'Django', zh: 'Python 全功能後端框架', full: 'Django', isNew: false,
+        def: 'Python 生態系最完整的後端框架，標榜「內建電池」，直接附帶會員權限、後台管理介面與資安防護，適合中大型系統。',
+        analogy: '像「拎包入住的精裝豪宅」，連管理室、門禁系統和家具都幫你配到好。', tags: ['Python', 'Flask', 'ORM'] },
+      { id: 79, cat: 'backend', en: 'Flask', zh: 'Python 輕量級微框架', full: 'Flask', isNew: false,
+        def: '相較於 Django，Flask 極度精簡輕巧，只保留最核心的網頁路由功能，開發者可以自由決定要加裝哪些套件，常用於快速寫 API。',
+        analogy: '像「極簡清水模空間」，沒有多餘隔間，需要什麼功能再自己挑家具擺進去。', tags: ['Python', 'Django', 'REST API'] },
+      { id: 80, cat: 'backend', en: 'Laravel', zh: '現代優雅 PHP 框架', full: 'Laravel', isNew: false,
+        def: '目前最受歡迎的 PHP 開發框架，將傳統 PHP 現代化，提供極為優雅的語法、排程、佇列與完整電商開發工具生態。',
+        analogy: '幫老牌工藝換上「現代化精密電動工具」，讓 PHP 開發變得又快又賞心悅目。', tags: ['PHP', 'MySQL', 'ORM'] },
+      { id: 81, cat: 'backend', en: 'Express.js', zh: 'Node.js 輕量後端框架', full: 'Express.js', isNew: false,
+        def: '運行在 Node.js 上最經典、輕量的後端框架，讓開發者能用 JavaScript 快速建立一支支獨立的後端 API 接口。',
+        analogy: '像「快速接單櫃檯」，用最精簡的程式碼就能架起收發資料的伺服器窗口。', tags: ['Node.js', 'REST API', 'MongoDB'] },
+      { id: 82, cat: 'backend', en: 'REST API', zh: '表現層狀態轉換接口', full: 'Representational State Transfer API', isNew: false,
+        def: '目前最普及的 API 設計風格，利用網址代表資源，並用 HTTP 動詞（GET 讀取、POST 新增、PUT 修改、DELETE 刪除）操作資料。',
+        analogy: '餐廳的「標準化套餐菜單」，照著固定編號點餐就能拿到對應的菜色。', tags: ['API', 'GraphQL', 'CRUD'] },
+      { id: 83, cat: 'backend', en: 'GraphQL', zh: '彈性查詢語言 API', full: 'GraphQL (by Meta)', isNew: false,
+        def: '由 Meta 提出的現代 API 技術，允許前端「自己指定只要哪幾個欄位」，一次請求就能精準拿回所有關聯資料，避免浪費流量。',
+        analogy: '餐廳的「自助餐夾菜」，想吃青菜和雞腿就只夾這兩樣，不會硬塞整份套餐給你。', tags: ['REST API', 'API'] },
+      { id: 84, cat: 'backend', en: 'SQL', zh: '結構化查詢語言（關聯式）', full: 'Structured Query Language', isNew: false,
+        def: '用來操作「關聯式資料庫」的標準語言，資料以嚴謹的二維表格儲存，非常適合處理金流帳務、訂單與複雜關聯查詢。',
+        analogy: '像「嚴格規範欄位的 Excel 關聯表」，每筆帳目都清清楚楚、絕對不會對不起來。', tags: ['PostgreSQL', 'MySQL', 'NoSQL'] },
+      { id: 85, cat: 'backend', en: 'NoSQL', zh: '非關聯式資料庫', full: 'Not Only SQL', isNew: false,
+        def: '不拘泥於固定表格欄位的資料庫統稱（常見如 JSON 文件式、鍵值對），結構彈性極高且易於水平擴充，適合快速迭代的網路應用。',
+        analogy: '像「自由整理的雲端資料夾」，每個檔案裡想多塞幾項備註都行，不用先改表格格式。', tags: ['MongoDB', 'Firebase', 'Redis'] },
+      { id: 86, cat: 'backend', en: 'MongoDB', zh: '開源文件式資料庫', full: 'MongoDB', isNew: false,
+        def: '全球最知名的 NoSQL 文件型資料庫，以類似 JSON 的格式儲存資料，對 JavaScript 開發者非常友善，常見於 MERN 技術棧。',
+        analogy: '像「超大型 JSON 檔案櫃」，直接把前端物件原封不動存進去，開發速度極快。', tags: ['NoSQL', 'Express.js', 'Node.js'] },
+      { id: 87, cat: 'backend', en: 'PostgreSQL', zh: '進階開源關聯資料庫', full: 'PostgreSQL (Postgres)', isNew: false,
+        def: '目前開發界最受推崇的開源關聯式資料庫，穩定性極高且支援 JSON、地理資訊與 AI 向量搜尋，是 Supabase 的底層核心。',
+        analogy: '資料庫界的「精密瑞士銀行金庫」，既嚴謹安全又能支援各種最新型態的資料存取。', tags: ['SQL', 'Supabase', 'MySQL'] },
+      { id: 88, cat: 'backend', en: 'MySQL', zh: '經典開源關聯資料庫', full: 'MySQL', isNew: false,
+        def: '全球普及率極高的經典關聯式資料庫，效能穩定、資源豐富，長年搭配 PHP 與 WordPress 支撐起無數企業與電商網站。',
+        analogy: '像「國民神車」，零件好找、維修師傅到處都有，應付多數中小型網站綽綽有餘。', tags: ['SQL', 'PostgreSQL', 'PHP'] },
+      { id: 89, cat: 'backend', en: 'Firebase', zh: 'Google 雲端開發平台', full: 'Google Firebase', isNew: false,
+        def: 'Google 提供的 BaaS 平台，開箱即用提供「Google 一鍵登入、即時資料庫 (Firestore / Realtime DB)、檔案儲存與託管」，免自己架伺服器。',
+        analogy: '開店的「雲端保全＋會員名冊＋保險箱」一站式套裝，讓小白也能快速做會員網站。', tags: ['Supabase', 'BaaS', 'NoSQL'] },
+      { id: 90, cat: 'backend', en: 'Redis', zh: '記憶體高速快取資料庫', full: 'Remote Dictionary Server', isNew: false,
+        def: '將資料直接存在「記憶體 (RAM)」中的極速資料庫，讀寫速度比一般硬碟快上數百倍，常用於搶票系統、排行榜、快取與登入狀態。',
+        analogy: '把熱門商品直接「放在櫃檯手邊」，客人一問立刻遞出，不用跑去後台倉庫翻找。', tags: ['快取', 'NoSQL', 'Load Balancer'] },
+      { id: 91, cat: 'backend', en: 'WebSocket', zh: '雙向即時通訊協定', full: 'WebSocket Protocol', isNew: false,
+        def: '讓瀏覽器與伺服器之間建立一條「持續暢通的雙向電話線」，伺服器有新訊息能立刻主動推給前端（如即時聊天室、股市報價跳動）。',
+        analogy: '一般 HTTP 像「寄信（問一次回一次）」，WebSocket 則像「直接打電話即時對講」。', tags: ['HTTP', 'Firebase'] },
+      { id: 92, cat: 'backend', en: 'OAuth', zh: '開放授權登入標準', full: 'Open Authorization (OAuth 2.0)', isNew: false,
+        def: '允許使用者直接用「Google、LINE、Apple 或 Facebook 帳號」一鍵登入第三方網站，而不需要把原平台的密碼交給該網站。',
+        analogy: '像去商辦大樓換證時，請警衛「掃描你的公司識別證」確認身分，不用把家裡鑰匙交給對方。', tags: ['JWT', 'Firebase', 'Supabase'] },
+      { id: 93, cat: 'backend', en: 'JWT', zh: 'JSON 網路權杖', full: 'JSON Web Token', isNew: false,
+        def: '一種經過數位簽章加密的輕量級通行證字串。會員登入成功後，後端發給前端一組 JWT，後續每次操作出示它就能證明身分。',
+        analogy: '遊樂園入園時蓋在手腕上的「防偽螢光印章」，玩每項設施只要秀出手腕就能直接進場。', tags: ['OAuth', 'Cookie & LocalStorage', 'API'] },
+      { id: 94, cat: 'backend', en: 'CMS', zh: '內容管理系統', full: 'Content Management System', isNew: false,
+        def: '讓不懂程式碼的編輯或老闆，能像打 Word 一樣透過視覺化後台新增文章、上架商品與更換圖片的系統（如 WordPress、Shopify）。',
+        analogy: '幫網站裝上「傻瓜式圖文編輯後台」，不用叫工程師改程式就能隨時更新官網公告。', tags: ['Headless CMS', 'PHP'] },
+      { id: 95, cat: 'backend', en: 'Supabase', zh: '開源雲端後端平台', full: 'Supabase (Open Source Firebase Alternative)', isNew: true,
+        def: '近年在 AI 開發圈爆紅的開源版 Firebase，底層採用強大的 PostgreSQL 關聯資料庫，同時提供會員登入、即時同步與圖片儲存。',
+        analogy: '把「專業銀行級資料庫」包裝成超友善的雲端儀表板，特別適合電商訂單與數據系統。', tags: ['Firebase', 'PostgreSQL', 'BaaS'] },
+      { id: 96, cat: 'backend', en: 'Webhook', zh: '事件自動回呼通知', full: 'Webhook', isNew: true,
+        def: '當外部系統發生特定事件時（例如客人刷卡付款成功、表單送出），主動發送通知到你指定的網址，觸發後續自動化流程。',
+        analogy: '像包裹送到超商時「主動傳簡訊通知你取貨」，不用你每五分鐘自己去查進度。', tags: ['API', 'REST API'] },
+      { id: 97, cat: 'backend', en: 'CRUD', zh: '資料四大基本操作', full: 'Create, Read, Update, Delete', isNew: true,
+        def: '所有網站與資料庫系統最核心的四種動作縮寫：新增（Create）、讀取（Read）、修改（Update）、刪除（Delete）。',
+        analogy: '筆記本的四個基本動作：「寫新筆記、翻看筆記、修改錯字、撕掉不要的頁」。', tags: ['SQL', 'REST API', '資料庫'] },
+      { id: 98, cat: 'backend', en: 'ORM', zh: '物件關聯對映工具', full: 'Object-Relational Mapping (如 Prisma)', isNew: true,
+        def: '讓開發者不需要手寫複雜的 SQL 語法，直接用熟悉的程式碼物件（如 user.create()）就能安全操作資料庫的翻譯層。',
+        analogy: '請一位「資料庫翻譯秘書」，你用白話下指令，他自動幫你寫成嚴謹的 SQL 語句去執行。', tags: ['SQL', 'PostgreSQL', 'TypeScript'] },
+
+      // ==================== Ch.05 設計工具與元件庫 (14) ====================
+      { id: 99, cat: 'tools', en: 'Figma', zh: '雲端協作 UI 設計霸主', full: 'Figma', isNew: false,
+        def: '目前全球網頁與 App 介面設計的絕對標準工具。直接在瀏覽器運行，支援多人即時同步畫圖、製作互動原型與直接匯出 CSS 參數。',
+        analogy: '設計師界的「Google Docs」，設計、老闆和工程師可以同時在同一個畫布上討論與標註。', tags: ['UI', '原型設計', '線框稿'] },
+      { id: 100, cat: 'tools', en: 'Adobe XD', zh: 'Adobe 介面原型工具', full: 'Adobe Experience Design', isNew: false,
+        def: 'Adobe 推出的 UI/UX 設計與原型製作軟體，能與 Photoshop、Illustrator 整合，但近年市場已大幅轉移至 Figma。',
+        analogy: 'Adobe 家族的「介面繪圖板」，適合已深度綁定 Adobe 生態系的傳統設計團隊。', tags: ['Figma', 'Sketch', 'Photoshop'] },
+      { id: 101, cat: 'tools', en: 'Sketch', zh: 'macOS 專屬向量 UI 工具', full: 'Sketch', isNew: false,
+        def: '曾開創現代 UI 設計風潮的向量繪圖軟體，僅支援 Mac 系統，以輕巧順暢與豐富外掛聞名，現今多數團隊已轉向跨平台的 Figma。',
+        analogy: '開啟現代 UI 時代的「蘋果專屬經典畫筆」，奠定了今日介面設計工具的基礎操作邏輯。', tags: ['Figma', 'Adobe XD'] },
+      { id: 102, cat: 'tools', en: 'Canva', zh: '線上模板平面設計工具', full: 'Canva', isNew: false,
+        def: '主打零門檻的線上視覺設計平台，內建海量海報、社群圖、Banner 與簡報範本，拖拉換字就能快速產出高質感網站配圖。',
+        analogy: '設計界的「萬能拼貼套版神器」，就算沒學過美編也能 5 分鐘做出好看的網站橫幅。', tags: ['視覺設計', 'Photoshop'] },
+      { id: 103, cat: 'tools', en: 'Photoshop', zh: '專業點陣影像修圖軟體', full: 'Adobe Photoshop (PS)', isNew: false,
+        def: '全球最權威的影像編修與合成軟體，在網頁設計中常用來進行商品去背、人像修圖、光影調色與製作高質感主視覺圖。',
+        analogy: '數位影像界的「頂級暗房與魔術修圖師」，任何照片瑕疵與視覺合成都難不倒它。', tags: ['Illustrator', '圖片優化'] },
+      { id: 104, cat: 'tools', en: 'Illustrator', zh: '專業向量繪圖軟體', full: 'Adobe Illustrator (AI)', isNew: false,
+        def: '專精於「向量圖形」繪製的軟體，最適合設計品牌 Logo、幾何圖示（Icon）與插畫，並能直接匯出清晰不失真的 SVG 供網頁使用。',
+        analogy: '像「精密數位圓規與鋼筆」，畫出來的圖案無論縮小成圖示或放大成看板都絕不模糊。', tags: ['SVG', 'Photoshop', '視覺設計'] },
+      { id: 105, cat: 'tools', en: 'InVision', zh: '早期原型與設計協作平台', full: 'InVision', isNew: false,
+        def: '曾經極為盛行的設計原型分享與團隊批註工具，讓客戶能在網頁上點擊試用設計稿並留言；隨 Figma 整合全流程後已逐漸退場。',
+        analogy: '早年設計師用來把靜態圖檔串成「可點擊展示冊」的雲端簡報工具。', tags: ['Figma', '原型設計', 'Zeplin'] },
+      { id: 106, cat: 'tools', en: 'Zeplin', zh: '設計與工程師交接橋樑', full: 'Zeplin', isNew: false,
+        def: '專門用來將設計稿標註尺寸、色碼、字體並自動產出切圖與程式碼片段的協作工具，大幅減少設計師與前端工程師的溝通落差。',
+        analogy: '把建築美圖自動轉成「詳細公分數施工藍圖」的翻譯機，讓工班精準照著蓋。', tags: ['Figma', 'UI', '前端開發'] },
+      { id: 107, cat: 'tools', en: 'Material Design', zh: 'Google 設計語言系統', full: 'Material Design (by Google)', isNew: false,
+        def: 'Google 推出的開源設計系統，以真實世界的紙張、光影與物理動態為靈感，提供極為詳盡的介面規範與元件庫（如 MUI）。',
+        analogy: '一套由 Google 撰寫的「視覺與互動百科全書」，照著做就能擁有親切、直覺的現代介面。', tags: ['設計系統', 'Ant Design', 'UI'] },
+      { id: 108, cat: 'tools', en: 'Ant Design', zh: '企業級中後台元件庫', full: 'Ant Design (by Ant Group)', isNew: false,
+        def: '由螞蟻集團開源的企業級 React UI 元件庫，內建極為豐富的表格、日期選擇器、樹狀選單與表單元件，是開發管理後台的利器。',
+        analogy: '專為「企業 ERP 與數據後台」打造的超齊全現成儀表板零件盒。', tags: ['設計系統', 'React.js', 'Material Design'] },
+      { id: 109, cat: 'tools', en: 'shadcn/ui', zh: '現代開源複製貼上元件庫', full: 'shadcn/ui', isNew: true,
+        def: '近年最火紅的 React + Tailwind 元件集合。特色是不綁死套件，而是把極具質感且支援無障礙的元件原始碼直接複製到專案裡自由修改。',
+        analogy: '像「頂級主廚直接把食譜跟半成品給你」，擺盤超美而且你想怎麼改口味都完全自由，也是 AI 最愛用的 UI 庫。', tags: ['Tailwind CSS', 'React.js', '設計系統'] },
+      { id: 110, cat: 'tools', en: 'Framer', zh: '無代碼互動網站設計工具', full: 'Framer', isNew: true,
+        def: '介面極似 Figma 的現代視覺化架站工具，設計師畫完版面、調好絲滑動態效果後，一鍵就能直接發布成真正的響應式網站。',
+        analogy: '把「Figma 畫圖軟體」與「網站發布器」合體，畫完就直接變成活生生的官網。', tags: ['Figma', '微交互', '響應式設計'] },
+      { id: 111, cat: 'tools', en: 'Storybook', zh: 'UI 元件獨立展示櫥窗', full: 'Storybook', isNew: true,
+        def: '讓前端工程師能在不啟動整個複雜網站的情況下，獨立開發、測試並展示每一個按鈕、卡片在不同狀態下長相的工具。',
+        analogy: '設計師與工程師共用的「品牌元件型錄展示間」，所有零件狀態一目了然。', tags: ['設計系統', 'React.js', 'UI'] },
+      { id: 112, cat: 'tools', en: 'Lottie', zh: '輕量級向量網頁動畫', full: 'Lottie (JSON Animation)', isNew: true,
+        def: '由 Airbnb 開發的動畫格式，能把 After Effects 做的精美動畫輸出成超輕量的 JSON 程式碼，在網頁與手機上縮放不失真且極省流量。',
+        analogy: '比傳統 GIF 動圖小 10 倍、畫質卻清晰 10 倍的「次世代向量小動畫」。', tags: ['微交互', 'SVG', '圖片優化'] },
+
+      // ==================== Ch.06 效能、安全與維運 (16) ====================
+      { id: 113, cat: 'perf', en: 'PageSpeed Insights', zh: 'Google 網頁速度健檢工具', full: 'Google PageSpeed Insights (PSI)', isNew: false,
+        def: 'Google 官方免費檢測工具，輸入網址即可獲得手機與電腦版的速度評分（0–100 分），並列出具體的拖慢原因與優化建議。',
+        analogy: '幫網站做「免費健康檢查」，直接開出紅字報告告訴你哪張圖太大、哪段程式太慢。', tags: ['Lighthouse', 'Core Web Vitals', 'SEO'] },
+      { id: 114, cat: 'perf', en: 'Lighthouse', zh: 'Chrome 內建全能稽核工具', full: 'Google Lighthouse', isNew: false,
+        def: '內建在 Chrome 開發者工具中的開源評測引擎，一鍵檢測網站的「效能、無障礙設計、最佳實務與 SEO」四大維度分數。',
+        analogy: '網站上線前的「四大科目模擬考」，考前先跑一次就能抓出多數設定漏失。', tags: ['PageSpeed Insights', '無障礙設計', 'SEO'] },
+      { id: 115, cat: 'perf', en: 'Lazy Loading', zh: '延遲載入（懶加載）', full: 'Lazy Loading', isNew: false,
+        def: '網頁剛開啟時只載入螢幕看得到的圖片，頁面下方的圖片等到使用者「真的往下滑到附近時」才即時下載，大幅加快首屏速度。',
+        analogy: '吃火鍋「要吃的時候再下肉」，不用一口氣把整桌食材全倒進鍋裡等半天。', tags: ['圖片優化', '無限滾動', 'Core Web Vitals'] },
+      { id: 116, cat: 'perf', en: 'Compression (Gzip/Brotli)', zh: '傳輸壓縮技術', full: 'Gzip / Brotli Compression', isNew: false,
+        def: '伺服器在把網頁文字檔傳給瀏覽器前，先用 Gzip 或更先進的 Brotli 演算法壓縮打包，常可縮減 70% 以上體積，瀏覽器收到後瞬間解壓。',
+        analogy: '把蓬鬆的羽絨衣裝進「真空壓縮袋」寄出，運費（流量）省超多、寄送速度也更快。', tags: ['Minify', 'Cloudflare', 'CDN'] },
+      { id: 117, cat: 'perf', en: 'Code Splitting', zh: '程式碼拆分', full: 'Code Splitting', isNew: false,
+        def: '把龐大的前端程式碼依頁面或功能切成多個小區塊，訪客逛首頁時只下載首頁需要的程式，點進結帳頁才下載結帳模組。',
+        analogy: '把 1000 頁的厚重百科全書「拆成薄薄的分冊」，看哪一章就只拿那一冊，輕便又快速。', tags: ['Webpack', 'Vite', 'Lazy Loading'] },
+      { id: 118, cat: 'perf', en: 'Image Optimization', zh: '圖片優化 (WebP / AVIF)', full: 'Image Optimization', isNew: false,
+        def: '將傳統肥大的 JPG/PNG 圖片轉換成現代高壓縮格式（如 WebP 或 AVIF）並裁切合適尺寸，在肉眼幾乎看不出差異下讓檔案縮小 50% 以上。',
+        analogy: '幫網站「減肥塑身」，因為圖片通常佔了網頁 60% 以上的流量，優化圖片見效最快。', tags: ['Lazy Loading', 'SVG', 'Core Web Vitals'] },
+      { id: 119, cat: 'perf', en: 'Minify', zh: '程式碼最小化壓縮', full: 'Minification', isNew: false,
+        def: '自動移除程式碼中給人類看的空白、換行、註解，並將長變數名縮短，在不改變任何功能的前提下讓檔案體積最小化。',
+        analogy: '把寫給人看的「排版精美公文」去掉所有留白與標點，擠成一張超緊湊的小紙條加速傳送。', tags: ['壓縮', 'Vite', 'Webpack'] },
+      { id: 120, cat: 'perf', en: 'CORS', zh: '跨來源資源共用', full: 'Cross-Origin Resource Sharing', isNew: false,
+        def: '瀏覽器的安全防護機制，預設禁止 A 網站的程式隨意去偷抓 B 網站的 API 資料，必須由 B 網站伺服器明確授權白名單才能放行。',
+        analogy: '大樓門禁規定「外來訪客必須在授權名單上」，否則保全（瀏覽器）會直接擋在門外。', tags: ['API', 'HTTPS', '瀏覽器'] },
+      { id: 121, cat: 'perf', en: 'Load Balancer', zh: '負載均衡器', full: 'Load Balancer', isNew: false,
+        def: '當網站湧入大量訪客（如雙 11 搶購）時，站在最前面把流量平均分配給背後多台伺服器處理，防止單一主機過載當機。',
+        analogy: '遊樂園門口的「分流引導員」，把排隊人潮平均引導到 10 個售票窗口，避免擠爆同一窗。', tags: ['伺服器', 'Cloudflare', 'Redis'] },
+      { id: 122, cat: 'perf', en: 'Git', zh: '分散式版本控制系統', full: 'Git Version Control', isNew: false,
+        def: '記錄程式碼每一次修改歷史的必備工具。萬一新功能寫壞或 AI 改亂檔案，隨時可以一鍵退回上一個正常版本，也是多人協作基石。',
+        analogy: '寫程式專屬的「無限存檔點與時光機」，Vibe Coding 時防呆保命的第一道防線。', tags: ['GitHub', 'CI/CD', 'Vibe Coding'] },
+      { id: 123, cat: 'perf', en: 'GitHub', zh: '雲端程式碼託管平台', full: 'GitHub (by Microsoft)', isNew: true,
+        def: '全球最大的線上 Git 程式碼倉庫與開源社群。把本機程式碼推上 GitHub 不但能雲端備份，更能自動觸發 Vercel/Cloudflare 發布上線。',
+        analogy: '工程師的「雲端設計稿保險箱＋開源寶庫」，也是串接自動化部署的發令起點。', tags: ['Git', 'Vercel / Netlify', 'CI/CD'] },
+      { id: 124, cat: 'perf', en: 'Vercel / Netlify', zh: '現代前端自動部署平台', full: 'Vercel & Netlify', isNew: true,
+        def: '專為現代網頁打造的雲端託管平台。只要綁定 GitHub，每次存檔推送程式碼就會自動編譯、配發 HTTPS 網址並在全球邊緣節點瞬間上線。',
+        analogy: '「一鍵掛牌營業」的自動化開店服務，完全省去租主機與手動設定伺服器的苦工。', tags: ['Next.js', 'GitHub', 'Cloudflare'] },
+      { id: 125, cat: 'perf', en: 'Cloudflare', zh: '全球邊緣網路與資安霸主', full: 'Cloudflare', isNew: true,
+        def: '擋在網站最外層的超級防護網，提供免費極速 DNS、全球 CDN 加速、抵禦駭客 DDoS 攻擊，還有免費網站託管 (Pages) 與免流量費圖床 (R2)。',
+        analogy: '網站門口的「特種保全＋全球特快專遞＋省錢大倉庫」，正式營運網站幾乎必掛。', tags: ['CDN', 'DNS', 'SSL證書'] },
+      { id: 126, cat: 'perf', en: 'Docker', zh: '應用程式容器化技術', full: 'Docker Container', isNew: true,
+        def: '把網站程式碼連同它需要的作業系統環境、套件版本一起打包成標準「容器」，確保在你的電腦能跑，搬到任何雲端主機也 100% 能跑。',
+        analogy: '國際航運的「標準貨櫃」，不管裡面裝什麼貨，卡車、火車和輪船都能直接無縫吊掛運送。', tags: ['CI/CD', '伺服器'] },
+      { id: 127, cat: 'perf', en: 'CI/CD', zh: '持續整合與持續部署', full: 'Continuous Integration / Continuous Deployment', isNew: true,
+        def: '一套自動化流水線：每當你把新程式推上 GitHub，系統就自動跑檢查測試，沒問題就自動打包發布到正式網站，免去人工上傳出錯。',
+        analogy: '工廠的「全自動品管＋包裝出貨產線」，按鈕一按就自動檢驗並上架到門市。', tags: ['GitHub', 'Vercel / Netlify', 'Docker'] },
+      { id: 128, cat: 'perf', en: 'Core Web Vitals', zh: '核心網頁體驗指標', full: 'Google Core Web Vitals (LCP / INP / CLS)', isNew: true,
+        def: 'Google 官方用來衡量網站「真實體感順不順」的三大指標：最大內容載入速度 (LCP)、點擊反應速度 (INP)、畫面會不會亂跳位移 (CLS)，直接影響 SEO 排名。',
+        analogy: 'Google 評審團的「網站體感三大考題」：開得夠快嗎？按了馬上反應嗎？字會不會突然跳走？', tags: ['SEO', 'PageSpeed Insights', 'Lighthouse'] },
+
+      // ==================== Ch.07 AI 與現代開發架構 (8) ====================
+      { id: 129, cat: 'ai', en: 'Vibe Coding', zh: '氛圍編程（AI 驅動開發）', full: 'Vibe Coding', isNew: true,
+        def: '由 AI 大神 Andrej Karpathy 提出的新開發模式：開發者專注於用自然語言描述產品需求、把控美感與驗收結果，將寫程式與除錯交給 AI 代理人執行。',
+        analogy: '你從「親自搬磚砌牆的工人」升級成「指揮 AI 工班蓋房子的建築總監」。', tags: ['AI IDE', 'Git', 'MCP'] },
+      { id: 130, cat: 'ai', en: 'AI IDE', zh: 'AI 原生程式編輯器', full: 'AI Integrated Development Environment (Cursor / Antigravity)', isNew: true,
+        def: '深度內建大型語言模型的開發編輯器（如 Cursor、Windsurf、Google Antigravity），能讀懂整個專案資料夾，直接幫你跨檔案寫程式、修 Bug 與跑測試。',
+        analogy: '坐在你身旁、而且雙手能直接幫你敲鍵盤改檔案的「資深全端工程師搭檔」。', tags: ['Vibe Coding', 'CLI', 'MCP'] },
+      { id: 131, cat: 'ai', en: 'CLI', zh: '命令列介面（終端機）', full: 'Command Line Interface', isNew: true,
+        def: '透過輸入純文字指令來操作電腦、安裝套件（npm install）或啟動 AI 代理（如 Claude Code）的視窗，執行效率極高。',
+        analogy: '不靠滑鼠點圖示，直接用「專業文字口令」對電腦下達精準任務的對講機。', tags: ['AI IDE', 'Git', 'Node.js'] },
+      { id: 132, cat: 'ai', en: 'MCP', zh: '模型上下文協議', full: 'Model Context Protocol', isNew: true,
+        def: '讓 AI 能夠安全、標準化地連接外部工具與資料（如讀取本機檔案、查詢資料庫、操作 Figma 或 GitHub）的通用開源通訊標準。',
+        analogy: 'AI 世界的「Type-C 萬用轉接頭」，插上就能讓 AI 直接操作你的資料庫與設計工具。', tags: ['API', 'AI IDE', 'Vibe Coding'] },
+      { id: 133, cat: 'ai', en: 'Serverless', zh: '無伺服器運算架構', full: 'Serverless Architecture', isNew: true,
+        def: '並非真的沒有伺服器，而是雲端商會依訪客流量自動調配算力；沒人逛網站時不計費，流量暴增時自動擴容，開發者完全免管主機維運。',
+        analogy: '像「叫 Uber 搭車」，有需要才按里程付費，完全不用自己買車、繳停車費和保養引擎。', tags: ['Vercel / Netlify', '伺服器', 'BaaS'] },
+      { id: 134, cat: 'ai', en: 'Headless CMS', zh: '無頭內容管理系統', full: 'Headless CMS (如 Sanity / Strapi)', isNew: true,
+        def: '將「後台資料管理」與「前台網頁長相」徹底分離的新架構。後台只專心存文章與商品並透過 API 輸出，同一份資料可同時餵給官網、App 與電子看板。',
+        analogy: '像「中央廚房只負責出餐盒」，無論前台是開內用店、外送平台還是餐車都能直接端出去賣。', tags: ['CMS', 'API', 'Next.js'] },
+      { id: 135, cat: 'ai', en: 'BaaS', zh: '後端即服務', full: 'Backend as a Service', isNew: true,
+        def: '把網站最繁瑣的後端功能（資料庫、會員認證、推播、雲端儲存）打包成現成雲端服務（如 Firebase、Supabase），讓前端或小團隊能直接呼叫使用。',
+        analogy: '開店不用自己蓋發電廠和自來水廠，直接「接上水電管線」就能專心做產品。', tags: ['Firebase', 'Supabase', 'SaaS'] },
+      { id: 136, cat: 'ai', en: 'SaaS', zh: '軟體即服務', full: 'Software as a Service', isNew: true,
+        def: '不需要下載安裝，直接打開瀏覽器並以月費／年費訂閱使用的雲端軟體服務（例如 Figma、Canva、Notion、Shopify）。',
+        analogy: '像「訂閱 Netflix 或健身房會籍」，隨時打開就能享受最新功能，不用買斷光碟片。', tags: ['BaaS', 'Figma', 'Canva'] }
+    ];
+
+    // =========================================================================
+    // 3. 狀態管理
+    // =========================================================================
+    let state = {
+      searchQuery: '',
+      activeChapter: 'all', // 'all' 或 chapter id
+      filterMode: 'all',    // 'all' | 'core' | 'new' | 'bookmarks'
+      viewMode: 'grid',     // 'grid' | 'list'
+      bookmarks: JSON.parse(localStorage.getItem('webLexiconBookmarks') || '[]'),
+      modalTermId: null,
+      filteredList: [...TERMS],
+      collapsedChapters: new Set(), // 預設全部展開，讓分類與細目一目了然
+      printLayoutMode: 'detailed'   // 'detailed' | 'compact'
+    };
+
+    // =========================================================================
+    // 4. 初始化
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      // 載入主題偏好
+      const savedTheme = localStorage.getItem('webLexiconTheme');
+      if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      }
+
+      renderChapterNav();
+      updateBookmarkCount();
+      renderDictionary();
+      renderPrintSummary();
+
+      // 監聽捲動顯示回到頂部按鈕
+      window.addEventListener('scroll', () => {
+        const btn = document.getElementById('backToTop');
+        if (window.scrollY > 400) {
+          btn.classList.remove('opacity-0', 'pointer-events-none');
+        } else {
+          btn.classList.add('opacity-0', 'pointer-events-none');
+        }
+      });
+
+      // 鍵盤快捷鍵 (Esc 關閉 Modal，左右鍵翻頁)
+      document.addEventListener('keydown', (e) => {
+        if (state.modalTermId !== null) {
+          if (e.key === 'Escape') closeModal();
+          if (e.key === 'ArrowLeft') navigateModal(-1);
+          if (e.key === 'ArrowRight') navigateModal(1);
+        }
+      });
+    });
+
+    // =========================================================================
+    // 5. 渲染左側章節目錄 (條列式分類與細目清單)
+    // =========================================================================
+    function renderChapterNav() {
+      const container = document.getElementById('chapterNavList');
+      const allCollapsed = state.collapsedChapters.size === CHAPTERS.length;
+      const toggleAllBtn = document.getElementById('toggleAllChaptersBtn');
+      if (toggleAllBtn) {
+        toggleAllBtn.textContent = allCollapsed ? '全部展開' : '全部收合';
+      }
+
+      const allBtn = `
+        <button onclick="selectChapter('all')" id="nav-all" class="chapter-nav-btn w-full px-2.5 py-2 rounded-xl text-left text-xs flex items-center justify-between transition-all ${state.activeChapter === 'all' ? 'bg-editorial-navy/10 dark:bg-amber-500/15 text-editorial-navy dark:text-amber-300 font-bold' : 'text-ink-700 dark:text-zinc-300 hover:bg-paper-200/60 dark:hover:bg-zinc-800/70'}">
+          <span class="flex items-center gap-2 truncate">
+            <span>📚</span>
+            <span class="truncate">全部章節總覽</span>
+          </span>
+          <span class="text-[11px] font-mono opacity-60">${TERMS.length}</span>
+        </button>
+      `;
+
+      const chapterBlocks = CHAPTERS.map(ch => {
+        const chTerms = TERMS.filter(t => t.cat === ch.id);
+        const isActive = state.activeChapter === ch.id;
+        const isCollapsed = state.collapsedChapters.has(ch.id);
+
+        const subItemsHtml = isCollapsed ? '' : `
+          <ul class="mt-1 ml-3 pl-2.5 border-l border-paper-300 dark:border-zinc-700/80 space-y-0.5">
+            ${chTerms.map(t => {
+              const numStr = String(t.id).padStart(3, '0');
+              const isNewDot = t.isNew
+                ? `<span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" title="現代擴充"></span>`
+                : `<span class="inline-block w-1 h-1 rounded-full bg-ink-500/40 dark:bg-zinc-600 shrink-0"></span>`;
+              return `
+                <li>
+                  <button
+                    onclick="jumpToTermCard(${t.id}, '${ch.id}')"
+                    class="w-full text-left px-2 py-1 rounded-lg text-[12px] leading-snug text-ink-700 dark:text-zinc-300 hover:bg-paper-200/80 dark:hover:bg-zinc-800 hover:text-editorial-navy dark:hover:text-amber-300 transition-colors flex items-center gap-1.5 group"
+                    title="#${numStr} ${escapeHtml(t.en)} — ${escapeHtml(t.zh)}"
+                  >
+                    ${isNewDot}
+                    <span class="font-mono text-[10px] text-ink-500 dark:text-zinc-500 shrink-0">${numStr}</span>
+                    <span class="font-medium truncate">${escapeHtml(t.en)}</span>
+                    <span class="text-[11px] text-ink-500 dark:text-zinc-400 truncate group-hover:text-editorial-navy/80 dark:group-hover:text-amber-200/80">${escapeHtml(t.zh)}</span>
+                  </button>
+                </li>
+              `;
+            }).join('')}
+          </ul>
+        `;
+
+        return `
+          <div class="rounded-xl">
+            <div class="flex items-center gap-1 rounded-xl transition-all ${isActive ? 'bg-editorial-navy/10 dark:bg-amber-500/15 text-editorial-navy dark:text-amber-300 font-bold' : 'text-ink-900 dark:text-zinc-200 hover:bg-paper-200/60 dark:hover:bg-zinc-800/70'}">
+              <button
+                onclick="toggleChapterCollapse('${ch.id}')"
+                class="p-2 text-ink-500 hover:text-ink-900 dark:hover:text-white transition-transform shrink-0"
+                aria-label="展開或收合 ${ch.title}"
+                title="${isCollapsed ? '展開細目' : '收合細目'}"
+              >
+                <svg class="w-3.5 h-3.5 transition-transform duration-200 ${isCollapsed ? '-rotate-90' : 'rotate-0'}" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              </button>
+              <button onclick="selectChapter('${ch.id}')" id="nav-${ch.id}" class="flex-1 py-2 pr-2.5 text-left text-[13px] flex items-center justify-between min-w-0">
+                <span class="flex items-center gap-1.5 truncate">
+                  <span>${ch.icon}</span>
+                  <span class="font-mono text-[11px] opacity-60">${ch.num}</span>
+                  <span class="truncate font-semibold">${ch.title}</span>
+                </span>
+                <span class="text-[11px] font-mono opacity-60 ml-1.5 shrink-0">${chTerms.length}</span>
+              </button>
+            </div>
+            ${subItemsHtml}
+          </div>
+        `;
+      }).join('');
+
+      container.innerHTML = allBtn + chapterBlocks;
+    }
+
+    function toggleChapterCollapse(chapterId) {
+      if (state.collapsedChapters.has(chapterId)) {
+        state.collapsedChapters.delete(chapterId);
+      } else {
+        state.collapsedChapters.add(chapterId);
+      }
+      renderChapterNav();
+    }
+
+    function toggleAllChapters() {
+      if (state.collapsedChapters.size === CHAPTERS.length) {
+        state.collapsedChapters.clear();
+      } else {
+        CHAPTERS.forEach(ch => state.collapsedChapters.add(ch.id));
+      }
+      renderChapterNav();
+    }
+
+    function jumpToTermCard(termId, chapterId) {
+      // 若目前有篩選條件導致該詞條不在畫面上，先切回可顯示狀態
+      const term = TERMS.find(t => t.id === termId);
+      if (!term) return;
+      let needRerender = false;
+
+      if (state.searchQuery) {
+        state.searchQuery = '';
+        document.getElementById('searchInput').value = '';
+        document.getElementById('clearSearchBtn').classList.add('hidden');
+        needRerender = true;
+      }
+      if (state.activeChapter !== 'all' && state.activeChapter !== chapterId) {
+        state.activeChapter = chapterId;
+        needRerender = true;
+      }
+      if (
+        (state.filterMode === 'core' && term.isNew) ||
+        (state.filterMode === 'new' && !term.isNew) ||
+        (state.filterMode === 'bookmarks' && !state.bookmarks.includes(termId))
+      ) {
+        state.filterMode = 'all';
+        ['all', 'core', 'new', 'bookmarks'].forEach(m => {
+          const btn = document.getElementById(`filter-${m}`);
+          if (btn) {
+            btn.className = m === 'all'
+              ? 'filter-btn px-2.5 py-2 rounded-lg font-medium transition-colors text-left flex items-center justify-between bg-editorial-navy text-white dark:bg-amber-600'
+              : 'filter-btn px-2.5 py-2 rounded-lg font-medium transition-colors text-left flex items-center justify-between bg-paper-200/70 dark:bg-zinc-800 text-ink-700 dark:text-zinc-300 hover:bg-paper-200 dark:hover:bg-zinc-700';
+          }
+        });
+        needRerender = true;
+      }
+
+      if (needRerender) {
+        renderChapterNav();
+        renderDictionary();
+      }
+
+      toggleMobileSidebar(false);
+
+      // 平滑捲動到目標詞條卡片並觸發高亮動畫
+      requestAnimationFrame(() => {
+        const el = document.getElementById(`term-card-${termId}`);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          el.classList.remove('term-flash');
+          void el.offsetWidth; // 重新觸發動畫
+          el.classList.add('term-flash');
+        }
+      });
+    }
+
+    // =========================================================================
+    // 6. 篩選邏輯與搜尋高亮
+    // =========================================================================
+    function getFilteredTerms() {
+      const q = state.searchQuery.trim().toLowerCase();
+      return TERMS.filter(t => {
+        if (state.activeChapter !== 'all' && t.cat !== state.activeChapter) return false;
+        if (state.filterMode === 'core' && t.isNew) return false;
+        if (state.filterMode === 'new' && !t.isNew) return false;
+        if (state.filterMode === 'bookmarks' && !state.bookmarks.includes(t.id)) return false;
+
+        if (!q) return true;
+        const haystack = [
+          String(t.id),
+          t.en,
+          t.zh,
+          t.full,
+          t.def,
+          t.analogy,
+          ...(t.tags || [])
+        ].join(' ').toLowerCase();
+        return haystack.includes(q);
+      });
+    }
+
+    function highlightText(text, query) {
+      if (!query || !query.trim()) return escapeHtml(text);
+      const safe = escapeHtml(text);
+      const escapedQ = query.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const regex = new RegExp(`(${escapedQ})`, 'gi');
+      return safe.replace(regex, '<mark>$1</mark>');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // =========================================================================
+    // 7. 渲染詞典主內容 (書籍章節 + 詞條卡片)
+    // =========================================================================
+    function renderDictionary() {
+      const container = document.getElementById('dictionaryContainer');
+      const emptyState = document.getElementById('emptyState');
+      const filtered = getFilteredTerms();
+      state.filteredList = filtered;
+
+      // 更新標題與計數
+      const modeNames = { all: '全部詞條', core: '原版核心 100 詞', new: '現代擴充詞條', bookmarks: '我的書籤收藏' };
+      const chObj = CHAPTERS.find(c => c.id === state.activeChapter);
+      const titleText = chObj ? `${chObj.num} ${chObj.title}` : modeNames[state.filterMode];
+      document.getElementById('currentViewTitle').textContent = state.searchQuery ? `搜尋「${state.searchQuery}」` : titleText;
+      document.getElementById('resultCountBadge').textContent = `顯示 ${filtered.length} 筆`;
+
+      // 重置按鈕顯示判斷
+      const hasFilter = state.searchQuery || state.activeChapter !== 'all' || state.filterMode !== 'all';
+      document.getElementById('resetFiltersBtn').classList.toggle('hidden', !hasFilter);
+      // 搜尋或篩選時收起扉頁大橫幅以聚焦內容
+      document.getElementById('heroBanner').classList.toggle('hidden', Boolean(state.searchQuery));
+
+      if (filtered.length === 0) {
+        container.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+      emptyState.classList.add('hidden');
+
+      // 依章節分組渲染
+      const chaptersToRender = CHAPTERS.filter(ch => filtered.some(t => t.cat === ch.id));
+      const gridClass = state.viewMode === 'grid'
+        ? 'grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5'
+        : 'flex flex-col gap-4';
+
+      container.innerHTML = chaptersToRender.map(ch => {
+        const items = filtered.filter(t => t.cat === ch.id);
+        return `
+          <section class="scroll-mt-24" id="section-${ch.id}">
+            <!-- 章節扉頁標題 -->
+            <div class="flex items-end justify-between gap-4 mb-4 pb-2 border-b-2 border-editorial-navy/20 dark:border-zinc-800">
+              <div>
+                <div class="text-xs font-mono font-bold tracking-widest text-editorial-gold dark:text-amber-400 uppercase">${ch.num}</div>
+                <h3 class="font-serif text-xl sm:text-2xl font-bold text-editorial-navy dark:text-zinc-100 flex items-center gap-2 mt-0.5">
+                  <span>${ch.icon}</span>
+                  <span>${ch.title}</span>
+                </h3>
+                <p class="text-xs sm:text-sm text-ink-500 dark:text-zinc-400 mt-0.5">${ch.desc}</p>
+              </div>
+              <span class="text-xs font-mono text-ink-500 dark:text-zinc-500 shrink-0">${items.length} 詞條</span>
+            </div>
+
+            <!-- 詞條卡片群 -->
+            <div class="${gridClass}">
+              ${items.map(term => renderTermCard(term)).join('')}
+            </div>
+          </section>
+        `;
+      }).join('');
+    }
+
+    function renderTermCard(term) {
+      const q = state.searchQuery;
+      const isBookmarked = state.bookmarks.includes(term.id);
+      const numStr = String(term.id).padStart(3, '0');
+      const badgeHtml = term.isNew
+        ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60">現代擴充</span>`
+        : `<span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-paper-200/80 text-ink-700 dark:bg-zinc-800 dark:text-zinc-400">核心 100</span>`;
+
+      return `
+        <article id="term-card-${term.id}" onclick="openModal(${term.id})" class="scroll-mt-28 group cursor-pointer rounded-2xl bg-paper-50 dark:bg-zinc-900 border border-paper-200 dark:border-zinc-800 hover:border-editorial-navy/40 dark:hover:border-amber-500/50 p-5 book-shadow transition-all duration-200 hover:-translate-y-0.5 flex flex-col justify-between">
+          <div>
+            <!-- 頂部編號與書籤 -->
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <div class="flex items-center gap-2">
+                <span class="font-mono text-xs font-bold text-editorial-navy/70 dark:text-amber-400/90">#${numStr}</span>
+                ${badgeHtml}
+              </div>
+              <button
+                onclick="event.stopPropagation(); toggleBookmark(${term.id})"
+                class="p-1.5 -mr-1.5 rounded-lg transition-colors ${isBookmarked ? 'text-amber-500 bg-amber-50 dark:bg-amber-950/40' : 'text-ink-500/50 hover:text-amber-500 hover:bg-paper-200/60 dark:hover:bg-zinc-800'}"
+                title="${isBookmarked ? '移除書籤' : '加入書籤'}"
+                aria-label="書籤"
+              >
+                <svg class="w-4 h-4" fill="${isBookmarked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>
+              </button>
+            </div>
+
+            <!-- 詞頭 (中英文) -->
+            <h4 class="font-serif text-lg font-bold text-editorial-navy dark:text-zinc-100 group-hover:text-editorial-gold dark:group-hover:text-amber-400 transition-colors leading-snug">
+              ${highlightText(term.en, q)}
+              <span class="font-sans text-sm font-medium text-ink-700 dark:text-zinc-300 ml-1.5">${highlightText(term.zh, q)}</span>
+            </h4>
+            <div class="text-[11px] font-mono text-ink-500 dark:text-zinc-500 mt-0.5 mb-3 truncate">${highlightText(term.full, q)}</div>
+
+            <!-- 白話解釋 -->
+            <p class="text-sm text-ink-700 dark:text-zinc-300 leading-relaxed mb-3.5">
+              ${highlightText(term.def, q)}
+            </p>
+          </div>
+
+          <!-- 生活比喻小框 + 關聯標籤 -->
+          <div class="space-y-2.5 pt-2 border-t border-paper-200/80 dark:border-zinc-800/80">
+            <div class="px-3 py-2 rounded-xl bg-amber-50/80 dark:bg-amber-950/25 border border-amber-200/60 dark:border-amber-900/40 text-xs text-amber-950 dark:text-amber-200 leading-relaxed">
+              <span class="font-bold text-amber-800 dark:text-amber-400">💡 比喻：</span>${highlightText(term.analogy, q)}
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${term.tags.map(tag => `
+                <button
+                  onclick="event.stopPropagation(); jumpToTag('${escapeHtml(tag)}')"
+                  class="text-[11px] px-2 py-0.5 rounded-md bg-paper-200/70 dark:bg-zinc-800 text-ink-700 dark:text-zinc-400 hover:bg-editorial-navy hover:text-white dark:hover:bg-amber-600 dark:hover:text-white transition-colors"
+                >
+                  #${escapeHtml(tag)}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    // =========================================================================
+    // 8. 互動控制函式
+    // =========================================================================
+    function handleSearch(val) {
+      state.searchQuery = val;
+      document.getElementById('clearSearchBtn').classList.toggle('hidden', !val);
+      renderDictionary();
+    }
+
+    function clearSearch() {
+      const input = document.getElementById('searchInput');
+      input.value = '';
+      handleSearch('');
+      input.focus();
+    }
+
+    function selectChapter(chapterId) {
+      state.activeChapter = chapterId;
+      renderChapterNav();
+      renderDictionary();
+      toggleMobileSidebar(false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setFilterMode(mode) {
+      state.filterMode = mode;
+      // 更新按鈕樣式
+      ['all', 'core', 'new', 'bookmarks'].forEach(m => {
+        const btn = document.getElementById(`filter-${m}`);
+        if (m === mode) {
+          btn.className = 'filter-btn px-2.5 py-2 rounded-lg font-medium transition-colors text-left flex items-center justify-between bg-editorial-navy text-white dark:bg-amber-600';
+        } else {
+          btn.className = 'filter-btn px-2.5 py-2 rounded-lg font-medium transition-colors text-left flex items-center justify-between bg-paper-200/70 dark:bg-zinc-800 text-ink-700 dark:text-zinc-300 hover:bg-paper-200 dark:hover:bg-zinc-700';
+        }
+      });
+      renderDictionary();
+      toggleMobileSidebar(false);
+    }
+
+    function setViewMode(mode) {
+      state.viewMode = mode;
+      const gridBtn = document.getElementById('view-grid');
+      const listBtn = document.getElementById('view-list');
+      if (mode === 'grid') {
+        gridBtn.className = 'p-1.5 rounded-lg bg-editorial-navy text-white dark:bg-amber-600 transition-colors';
+        listBtn.className = 'p-1.5 rounded-lg text-ink-500 hover:text-ink-900 dark:hover:text-white transition-colors';
+      } else {
+        listBtn.className = 'p-1.5 rounded-lg bg-editorial-navy text-white dark:bg-amber-600 transition-colors';
+        gridBtn.className = 'p-1.5 rounded-lg text-ink-500 hover:text-ink-900 dark:hover:text-white transition-colors';
+      }
+      renderDictionary();
+    }
+
+    function resetAllFilters() {
+      state.searchQuery = '';
+      state.activeChapter = 'all';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      setFilterMode('all');
+      renderChapterNav();
+    }
+
+    function jumpToTag(tag) {
+      // 嘗試直接找到完全符合的詞條並開啟精讀卡，找不到就套用搜尋
+      const match = TERMS.find(t =>
+        t.en.toLowerCase() === tag.toLowerCase() ||
+        t.zh.toLowerCase() === tag.toLowerCase() ||
+        t.en.toLowerCase().includes(tag.toLowerCase())
+      );
+      if (match) {
+        openModal(match.id);
+      } else {
+        closeModal();
+        const input = document.getElementById('searchInput');
+        input.value = tag;
+        handleSearch(tag);
+      }
+    }
+
+    // 書籤管理
+    function toggleBookmark(id) {
+      const idx = state.bookmarks.indexOf(id);
+      if (idx > -1) {
+        state.bookmarks.splice(idx, 1);
+        showToast('已從書籤移除');
+      } else {
+        state.bookmarks.push(id);
+        showToast('★ 已加入個人書籤');
+      }
+      localStorage.setItem('webLexiconBookmarks', JSON.stringify(state.bookmarks));
+      updateBookmarkCount();
+      renderDictionary();
+      if (state.modalTermId === id) renderModalContent(id);
+    }
+
+    function updateBookmarkCount() {
+      const el = document.getElementById('count-bookmarks');
+      if (el) el.textContent = state.bookmarks.length;
+    }
+
+    // 單詞精讀 Modal
+    function openModal(id) {
+      state.modalTermId = id;
+      renderModalContent(id);
+      const modal = document.getElementById('termModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      state.modalTermId = null;
+      const modal = document.getElementById('termModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function renderModalContent(id) {
+      const term = TERMS.find(t => t.id === id);
+      if (!term) return;
+      const ch = CHAPTERS.find(c => c.id === term.cat);
+      const isBookmarked = state.bookmarks.includes(term.id);
+
+      document.getElementById('modalIndex').textContent = `#${String(term.id).padStart(3, '0')}`;
+      document.getElementById('modalChapter').textContent = `${ch.num} ${ch.title}`;
+
+      const badge = document.getElementById('modalBadge');
+      if (term.isNew) {
+        badge.textContent = '現代擴充';
+        badge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300';
+      } else {
+        badge.textContent = '原版核心 100';
+        badge.className = 'text-[11px] font-medium px-2 py-0.5 rounded-full bg-paper-200 text-ink-700 dark:bg-zinc-700 dark:text-zinc-300';
+      }
+
+      document.getElementById('modalTitle').innerHTML = `${escapeHtml(term.en)} <span class="text-xl font-sans font-medium text-ink-700 dark:text-zinc-300 block sm:inline sm:ml-2 mt-1 sm:mt-0">${escapeHtml(term.zh)}</span>`;
+      document.getElementById('modalFull').textContent = term.full;
+      document.getElementById('modalDef').textContent = term.def;
+      document.getElementById('modalAnalogy').textContent = term.analogy;
+
+      const bmBtn = document.getElementById('modalBookmarkBtn');
+      bmBtn.className = `p-2 rounded-lg transition-colors ${isBookmarked ? 'text-amber-500 bg-amber-100/70 dark:bg-amber-950/50' : 'text-ink-500 hover:bg-paper-200 dark:hover:bg-zinc-700'}`;
+      bmBtn.querySelector('svg').setAttribute('fill', isBookmarked ? 'currentColor' : 'none');
+
+      document.getElementById('modalTags').innerHTML = term.tags.map(tag => `
+        <button onclick="jumpToTag('${escapeHtml(tag)}')" class="px-3 py-1 rounded-lg text-xs font-medium bg-paper-200/80 dark:bg-zinc-800 text-ink-800 dark:text-zinc-200 hover:bg-editorial-navy hover:text-white dark:hover:bg-amber-600 transition-colors">
+          #${escapeHtml(tag)}
+        </button>
+      `).join('');
+
+      document.getElementById('modalCounter').textContent = `${term.id} / ${TERMS.length}`;
+    }
+
+    function toggleModalBookmark() {
+      if (state.modalTermId !== null) toggleBookmark(state.modalTermId);
+    }
+
+    function navigateModal(dir) {
+      if (state.modalTermId === null) return;
+      const list = state.filteredList.length > 0 ? state.filteredList : TERMS;
+      const curIdx = list.findIndex(t => t.id === state.modalTermId);
+      let nextIdx = curIdx + dir;
+      if (nextIdx < 0) nextIdx = list.length - 1;
+      if (nextIdx >= list.length) nextIdx = 0;
+      const nextTerm = list[nextIdx];
+      state.modalTermId = nextTerm.id;
+      renderModalContent(nextTerm.id);
+    }
+
+    function openRandomTerm() {
+      const randomTerm = TERMS[Math.floor(Math.random() * TERMS.length)];
+      toggleMobileSidebar(false);
+      openModal(randomTerm.id);
+    }
+
+    // 手機版側邊欄開關
+    function toggleMobileSidebar(open) {
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.getElementById('mobileOverlay');
+      if (open) {
+        sidebar.classList.remove('-translate-x-full');
+        overlay.classList.remove('hidden');
+      } else {
+        sidebar.classList.add('-translate-x-full');
+        overlay.classList.add('hidden');
+      }
+    }
+
+    // 主題切換
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('webLexiconTheme', isDark ? 'dark' : 'light');
+    }
+
+    // 輕量提示 Toast
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add('translate-y-20', 'opacity-0');
+      }, 2200);
+    }
+
+    // =========================================================================
+    // 9. 底部 A4 紙本統整總表渲染與 PDF 列印輸出
+    // =========================================================================
+    function setPrintLayoutMode(mode) {
+      state.printLayoutMode = mode;
+      const detailedBtn = document.getElementById('print-mode-detailed');
+      const compactBtn = document.getElementById('print-mode-compact');
+      if (mode === 'detailed') {
+        detailedBtn.className = 'px-3 py-1.5 rounded-lg font-medium bg-white dark:bg-zinc-700 text-editorial-navy dark:text-white shadow-xs transition-all';
+        compactBtn.className = 'px-3 py-1.5 rounded-lg font-medium text-ink-600 dark:text-zinc-400 hover:text-ink-900 dark:hover:text-white transition-all';
+      } else {
+        compactBtn.className = 'px-3 py-1.5 rounded-lg font-medium bg-white dark:bg-zinc-700 text-editorial-navy dark:text-white shadow-xs transition-all';
+        detailedBtn.className = 'px-3 py-1.5 rounded-lg font-medium text-ink-600 dark:text-zinc-400 hover:text-ink-900 dark:hover:text-white transition-all';
+      }
+      renderPrintSummary();
+    }
+
+    function renderPrintSummary() {
+      const doc = document.getElementById('a4PrintableDoc');
+      if (!doc) return;
+
+      const isCompact = state.printLayoutMode === 'compact';
+
+      // A4 扉頁與七大章節總覽索引
+      const headerHtml = `
+        <div class="border-b-2 border-[#1E3A5F] pb-4 mb-5">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <div class="text-[10px] font-mono font-bold tracking-widest uppercase text-[#B45309]">
+                WEB DESIGN &amp; MODERN DEVELOPMENT LEXICON · A4 PRINT EDITION
+              </div>
+              <h2 class="font-serif text-2xl sm:text-3xl font-black text-[#1E3A5F] mt-1 tracking-tight">
+                網頁設計全解詞典 — 136 個核心與現代專有名詞統整本
+              </h2>
+              <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">
+                完整收錄 100 個經典網頁設計基礎名詞 ＋ 36 個現代全端、雲端部署與 AI 協作增訂詞條（標記「新」者為現代擴充詞條）。
+              </p>
+            </div>
+            <div class="text-right shrink-0 text-[11px] font-mono text-stone-500 leading-tight">
+              <div class="font-bold text-[#1E3A5F]">2026 增訂版</div>
+              <div>共 7 大章節</div>
+              <div>共 136 詞條</div>
+            </div>
+          </div>
+
+          <!-- 七大章節快速導覽表 -->
+          <div class="mt-4 pt-3 border-t border-stone-200 grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">
+            ${CHAPTERS.map(ch => {
+              const cnt = TERMS.filter(t => t.cat === ch.id).length;
+              return `
+                <div class="px-2.5 py-1.5 rounded-md bg-stone-50 border border-stone-200/90 flex items-center justify-between gap-1">
+                  <span class="truncate font-semibold text-stone-800">${ch.num} ${ch.title}</span>
+                  <span class="font-mono text-stone-500 shrink-0">${cnt}</span>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+
+      // 各章節詞條內容
+      const chaptersHtml = CHAPTERS.map((ch, idx) => {
+        const items = TERMS.filter(t => t.cat === ch.id);
+
+        if (isCompact) {
+          // 精簡速查雙欄列表 (極省紙，約 4~5 頁 A4)
+          return `
+            <div class="mb-5">
+              <div class="print-chapter-header flex items-baseline justify-between border-b border-[#1E3A5F] pb-1 mb-2">
+                <h3 class="font-serif text-sm font-bold text-[#1E3A5F]">
+                  ${ch.num}｜${ch.title}
+                  <span class="font-sans text-[11px] font-normal text-stone-500 ml-1.5">${ch.desc}</span>
+                </h3>
+                <span class="text-[10px] font-mono text-stone-500">${items.length} 詞</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-1.5">
+                ${items.map(t => {
+                  const numStr = String(t.id).padStart(3, '0');
+                  const tagMark = t.isNew ? '<span class="ml-1 px-1 py-0 text-[9px] rounded bg-emerald-100 text-emerald-800 font-semibold">新</span>' : '';
+                  return `
+                    <div class="print-term-row text-[11px] leading-snug pb-1 border-b border-stone-200/70">
+                      <div class="font-bold text-stone-900">
+                        <span class="font-mono text-[10px] text-[#1E3A5F] mr-1">${numStr}</span>${escapeHtml(t.en)} <span class="font-semibold text-stone-700">${escapeHtml(t.zh)}</span>${tagMark}
+                      </div>
+                      <div class="text-stone-600 mt-0.5">${escapeHtml(t.def)}</div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `;
+        }
+
+        // 完整詳解表格版 (含編號、中英文詞頭、完整解釋與一句話比喻，最適合細讀與筆記)
+        return `
+          <div class="mb-6">
+            <div class="print-chapter-header flex items-baseline justify-between bg-stone-100 border-l-4 border-[#1E3A5F] px-3 py-1.5 mb-2.5 rounded-r">
+              <div>
+                <span class="font-mono text-xs font-bold text-[#B45309] mr-1.5">${ch.num}</span>
+                <span class="font-serif text-base font-bold text-[#1E3A5F]">${ch.title}</span>
+                <span class="text-xs text-stone-500 ml-2 hidden sm:inline">${ch.desc}</span>
+              </div>
+              <span class="text-[11px] font-mono text-stone-500 shrink-0">${items.length} 詞條</span>
+            </div>
+
+            <table class="w-full border-collapse text-left text-xs">
+              <thead>
+                <tr class="border-b border-stone-300 text-[10px] uppercase tracking-wider text-stone-500">
+                  <th class="py-1.5 pr-2 w-10 font-mono">#</th>
+                  <th class="py-1.5 pr-3 w-44">專有名詞</th>
+                  <th class="py-1.5">白話解釋 ＆ 一句話生活比喻</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-stone-200">
+                ${items.map(t => {
+                  const numStr = String(t.id).padStart(3, '0');
+                  const tagMark = t.isNew
+                    ? `<span class="inline-block ml-1 px-1.5 py-0.2 rounded text-[9px] font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200">新</span>`
+                    : '';
+                  return `
+                    <tr class="print-term-row align-top">
+                      <td class="py-2 pr-2 font-mono text-[11px] font-bold text-[#1E3A5F]">${numStr}</td>
+                      <td class="py-2 pr-3">
+                        <div class="font-bold text-stone-900 leading-snug">${escapeHtml(t.en)}${tagMark}</div>
+                        <div class="text-[11px] font-medium text-stone-700 leading-snug">${escapeHtml(t.zh)}</div>
+                        <div class="text-[9.5px] font-mono text-stone-400 leading-tight mt-0.5 break-words">${escapeHtml(t.full)}</div>
+                      </td>
+                      <td class="py-2 leading-relaxed">
+                        <div class="text-stone-800">${escapeHtml(t.def)}</div>
+                        <div class="text-[11px] text-amber-900 bg-amber-50/80 border-l-2 border-amber-500 pl-2 py-0.5 mt-1 rounded-r">
+                          <strong>比喻：</strong>${escapeHtml(t.analogy)}
+                        </div>
+                      </td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }).join('');
+
+      const footerHtml = `
+        <div class="mt-6 pt-3 border-t border-stone-300 flex items-center justify-between text-[10px] text-stone-500">
+          <span>《網頁設計全解詞典》136 詞條 A4 統整閱讀本</span>
+          <span>建議列印設定：A4 直式 · 勾選「背景圖形」以保留重點底色</span>
+        </div>
+      `;
+
+      doc.innerHTML = headerHtml + chaptersHtml + footerHtml;
+    }
+
+    function scrollToPrintSummary() {
+      toggleMobileSidebar(false);
+      const sec = document.getElementById('printSummarySection');
+      if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // -------------------------------------------------------------------------
+    // 直接在瀏覽器生成並下載 A4 分頁 PDF (解決沙箱封鎖 window.print 問題)
+    // -------------------------------------------------------------------------
+    async function exportA4PDF() {
+      if (!window.html2canvas || !window.jspdf || !window.jspdf.jsPDF) {
+        showToast('PDF 引擎載入失敗，已改為下載離線列印檔');
+        downloadPrintableHTML();
+        return;
+      }
+
+      const modal = document.getElementById('pdfProgressModal');
+      const progressText = document.getElementById('pdfProgressText');
+      const progressBar = document.getElementById('pdfProgressBar');
+
+      const updateProgress = (pct, msg) => {
+        progressBar.style.width = `${pct}%`;
+        progressText.textContent = msg;
+      };
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      updateProgress(5, '正在計算 A4 頁面排版與防斷行分頁...');
+
+      // 建立離屏暫存舞台 (固定寬度 794px = A4 96DPI 寬度)
+      const stage = document.createElement('div');
+      stage.style.cssText = 'position:fixed; left:-10000px; top:0; width:794px; background:#ffffff; color:#1c1917; font-family:"Inter","Noto Sans TC",sans-serif; z-index:-1;';
+      document.body.appendChild(stage);
+
+      try {
+        const isCompact = state.printLayoutMode === 'compact';
+        const PAGE_W = 794;
+        const PAGE_H = 1123;
+        const CONTENT_MAX_H = 995; // 預留上下邊距與頁尾頁碼空間
+
+        // 1. 準備要自動排版進 A4 頁面的所有區塊 (每個詞條獨立不腰斬)
+        const blocks = [];
+
+        // 封面與七大章節導覽區塊
+        const coverEl = document.createElement('div');
+        coverEl.innerHTML = `
+          <div style="border-bottom:2px solid #1E3A5F; padding-bottom:14px; margin-bottom:16px;">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px;">
+              <div>
+                <div style="font-size:10px; font-weight:700; letter-spacing:0.12em; color:#B45309; font-family:monospace;">WEB DESIGN &amp; MODERN DEVELOPMENT LEXICON · A4 EDITION</div>
+                <div style="font-family:'Noto Serif TC',serif; font-size:22px; font-weight:900; color:#1E3A5F; margin-top:4px;">網頁設計全解詞典 — 136 詞條統整本</div>
+                <div style="font-size:11px; color:#57534E; margin-top:5px;">完整收錄 100 個經典網頁設計核心名詞 ＋ 36 個現代全端、雲端與 AI 增訂詞條（標記「新」者為擴充詞條）。</div>
+              </div>
+              <div style="text-align:right; font-size:10px; color:#57534E; font-family:monospace; flex-shrink:0; line-height:1.5;">
+                <div style="font-weight:700; color:#1E3A5F;">2026 增訂版</div>
+                <div>${isCompact ? '精簡速查版' : '完整詳解版'}</div>
+                <div>共 7 章 / 136 詞</div>
+              </div>
+            </div>
+            <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-top:12px; padding-top:10px; border-top:1px solid #E7E5E4; font-size:10px;">
+              ${CHAPTERS.map(ch => {
+                const cnt = TERMS.filter(t => t.cat === ch.id).length;
+                return `<div style="padding:4px 8px; border-radius:6px; background:#FAFAF9; border:1px solid #E7E5E4; display:flex; justify-content:space-between;"><span style="font-weight:600; color:#292524;">${ch.num} ${ch.title}</span><span style="font-family:monospace; color:#78716C;">${cnt}</span></div>`;
+              }).join('')}
+            </div>
+          </div>
+        `;
+        blocks.push({ type: 'cover', el: coverEl });
+
+        // 各章節標題與詞條列
+        CHAPTERS.forEach(ch => {
+          const items = TERMS.filter(t => t.cat === ch.id);
+
+          const chHeader = document.createElement('div');
+          chHeader.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:baseline; background:#F5F5F4; border-left:4px solid #1E3A5F; padding:6px 10px; margin:12px 0 8px 0; border-radius:0 6px 6px 0;">
+              <div>
+                <span style="font-family:monospace; font-size:11px; font-weight:700; color:#B45309; margin-right:6px;">${ch.num}</span>
+                <span style="font-family:'Noto Serif TC',serif; font-size:15px; font-weight:700; color:#1E3A5F;">${ch.title}</span>
+                <span style="font-size:10.5px; color:#57534E; margin-left:8px;">${ch.desc}</span>
+              </div>
+              <span style="font-family:monospace; font-size:10px; color:#78716C;">${items.length} 詞</span>
+            </div>
+          `;
+          blocks.push({ type: 'chapter', el: chHeader });
+
+          if (isCompact) {
+            // 精簡速查版：兩筆詞條併為一橫列，極省頁數
+            for (let i = 0; i < items.length; i += 2) {
+              const pair = items.slice(i, i + 2);
+              const rowEl = document.createElement('div');
+              rowEl.style.cssText = 'display:grid; grid-template-columns:1fr 1fr; gap:14px; padding:5px 0; border-bottom:1px solid #E7E5E4;';
+              rowEl.innerHTML = pair.map(t => {
+                const numStr = String(t.id).padStart(3, '0');
+                const tagMark = t.isNew ? '<span style="margin-left:4px; padding:0 4px; font-size:9px; border-radius:3px; background:#D1FAE5; color:#065F46; font-weight:700;">新</span>' : '';
+                return `
+                  <div style="font-size:10.5px; line-height:1.45;">
+                    <div style="font-weight:700; color:#1C1917;">
+                      <span style="font-family:monospace; font-size:10px; color:#1E3A5F; margin-right:4px;">${numStr}</span>${escapeHtml(t.en)} <span style="font-weight:600; color:#44403C;">${escapeHtml(t.zh)}</span>${tagMark}
+                    </div>
+                    <div style="color:#57534E; margin-top:2px;">${escapeHtml(t.def)}</div>
+                  </div>
+                `;
+              }).join('');
+              blocks.push({ type: 'item', el: rowEl });
+            }
+          } else {
+            // 完整詳解版：單筆橫列含編號、名稱、白話解釋與比喻
+            items.forEach(t => {
+              const numStr = String(t.id).padStart(3, '0');
+              const tagMark = t.isNew ? '<span style="margin-left:5px; padding:0 4px; font-size:9px; border-radius:3px; background:#D1FAE5; color:#065F46; font-weight:700;">新</span>' : '';
+              const rowEl = document.createElement('div');
+              rowEl.style.cssText = 'display:flex; align-items:flex-start; gap:10px; padding:7px 0; border-bottom:1px solid #E7E5E4; font-size:11px; line-height:1.5;';
+              rowEl.innerHTML = `
+                <div style="width:32px; flex-shrink:0; font-family:monospace; font-size:10.5px; font-weight:700; color:#1E3A5F; padding-top:1px;">${numStr}</div>
+                <div style="width:165px; flex-shrink:0;">
+                  <div style="font-weight:700; color:#1C1917;">${escapeHtml(t.en)}${tagMark}</div>
+                  <div style="font-size:10.5px; font-weight:600; color:#44403C;">${escapeHtml(t.zh)}</div>
+                  <div style="font-size:9px; font-family:monospace; color:#78716C; word-break:break-word; margin-top:1px;">${escapeHtml(t.full)}</div>
+                </div>
+                <div style="flex:1; min-width:0;">
+                  <div style="color:#292524;">${escapeHtml(t.def)}</div>
+                  <div style="font-size:10px; color:#78350F; background:#FFFBEB; border-left:2px solid #F59E0B; padding:2px 6px; margin-top:4px; border-radius:0 4px 4px 0;">
+                    <strong>比喻：</strong>${escapeHtml(t.analogy)}
+                  </div>
+                </div>
+              `;
+              blocks.push({ type: 'item', el: rowEl });
+            });
+          }
+        });
+
+        // 2. 實際量測高度並自動分裝到一頁頁的 A4 容器中
+        const pages = [];
+        const createNewPage = () => {
+          const pageEl = document.createElement('div');
+          pageEl.style.cssText = `width:${PAGE_W}px; height:${PAGE_H}px; background:#ffffff; padding:38px 42px 46px 42px; box-sizing:border-box; position:relative; overflow:hidden;`;
+          const bodyEl = document.createElement('div');
+          pageEl.appendChild(bodyEl);
+          stage.appendChild(pageEl);
+          pages.push({ pageEl, bodyEl });
+          return { pageEl, bodyEl };
+        };
+
+        let current = createNewPage();
+        for (let i = 0; i < blocks.length; i++) {
+          const b = blocks[i];
+          current.bodyEl.appendChild(b.el);
+
+          // 避免「章節標題」孤零零留在頁尾（如果後面還有詞條，先預看是否放得下）
+          const isOverflow = current.bodyEl.offsetHeight > CONTENT_MAX_H;
+          const isOrphanHeader = b.type === 'chapter' && (current.bodyEl.offsetHeight + 85 > CONTENT_MAX_H);
+
+          if ((isOverflow || isOrphanHeader) && current.bodyEl.children.length > 1) {
+            current.bodyEl.removeChild(b.el);
+            current = createNewPage();
+            current.bodyEl.appendChild(b.el);
+          }
+        }
+
+        // 幫每一頁補上標準書頁頁尾與頁碼
+        const totalPages = pages.length;
+        pages.forEach((p, idx) => {
+          const footer = document.createElement('div');
+          footer.style.cssText = 'position:absolute; left:42px; right:42px; bottom:20px; border-top:1px solid #D6D3D1; padding-top:6px; display:flex; justify-content:space-between; font-size:9.5px; color:#78716C; font-family:monospace;';
+          footer.innerHTML = `<span>《網頁設計全解詞典》136 詞條 A4 統整閱讀本</span><span>Page ${idx + 1} / ${totalPages}</span>`;
+          p.pageEl.appendChild(footer);
+        });
+
+        // 3. 逐頁渲染成高畫質圖檔並組裝成 A4 PDF
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4', compress: true });
+
+        for (let i = 0; i < totalPages; i++) {
+          const pct = Math.round(10 + ((i + 1) / totalPages) * 85);
+          updateProgress(pct, `正在匯出第 ${i + 1} / ${totalPages} 頁（A4 高清排版）...`);
+          // 讓瀏覽器有機會刷新進度條
+          await new Promise(resolve => setTimeout(resolve, 15));
+
+          const canvas = await window.html2canvas(pages[i].pageEl, {
+            scale: 2,
+            useCORS: true,
+            backgroundColor: '#ffffff',
+            logging: false
+          });
+          const imgData = canvas.toDataURL('image/jpeg', 0.92);
+          if (i > 0) pdf.addPage('a4', 'portrait');
+          pdf.addImage(imgData, 'JPEG', 0, 0, 210, 297, undefined, 'FAST');
+        }
+
+        updateProgress(98, '正在封裝並觸發下載...');
+        const fileName = isCompact
+          ? '網頁設計全解詞典_136詞條_A4精簡速查版.pdf'
+          : '網頁設計全解詞典_136詞條_A4完整詳解版.pdf';
+        pdf.save(fileName);
+
+        showToast(`✅ 已成功下載 A4 PDF（共 ${totalPages} 頁）`);
+      } catch (err) {
+        console.error('PDF 匯出發生錯誤:', err);
+        showToast('PDF 生成遇阻，已自動改為下載離線列印檔');
+        downloadPrintableHTML();
+      } finally {
+        document.body.removeChild(stage);
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 備援方案：下載獨立的純淨 A4 列印版 HTML（於本機開啟可另存向量文字 PDF）
+    // -------------------------------------------------------------------------
+    function downloadPrintableHTML() {
+      const docContent = document.getElementById('a4PrintableDoc')?.innerHTML || '';
+      const modeLabel = state.printLayoutMode === 'compact' ? '精簡速查版' : '完整詳解版';
+      const standaloneHtml = `<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <title>網頁設計全解詞典 — 136 詞條 A4 統整本 (${modeLabel})</title>
+  <script src="https://cdn.tailwindcss.com"><\/script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: "Inter", "Noto Sans TC", sans-serif; background: #F5F5F4; color: #1C1917; margin: 0; padding: 24px 12px; }
+    .font-serif { font-family: "Noto Serif TC", Georgia, serif; }
+    .sheet { max-width: 210mm; margin: 0 auto; background: #fff; padding: 14mm; border-radius: 8px; box-shadow: 0 6px 24px rgba(0,0,0,0.08); }
+    .toolbar { max-width: 210mm; margin: 0 auto 14px auto; display: flex; justify-content: space-between; align-items: center; background: #1E3A5F; color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 13px; }
+    .toolbar button { background: #D97706; color: #fff; border: none; padding: 7px 14px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+    @media print {
+      @page { size: A4 portrait; margin: 12mm; }
+      body { background: #fff; padding: 0; }
+      .toolbar { display: none !important; }
+      .sheet { max-width: none; padding: 0; box-shadow: none; border-radius: 0; }
+      .print-chapter-header { break-after: avoid; page-break-after: avoid; }
+      .print-term-row { break-inside: avoid; page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <span>📖 網頁設計全解詞典（A4 ${modeLabel}）— 點擊右側按鈕或按 Ctrl+P 即可列印 / 另存 PDF</span>
+    <button onclick="window.print()">🖨️ 列印 / 另存 PDF</button>
+  </div>
+  <div class="sheet">${docContent}</div>
+</body>
+</html>`;
+
+      const blob = new Blob([standaloneHtml], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `網頁設計全解詞典_136詞條_A4${modeLabel}.html`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast('📄 已下載離線 A4 列印檔（雙擊開啟即可按 Ctrl+P 存 PDF）');
+    }
+  </script>
+</body>
+</html>
