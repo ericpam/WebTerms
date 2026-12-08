@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>網頁設計全解詞典 — 136 個必懂網頁與現代開發專有名詞</title>
+  <title>網頁設計全解詞典 — 150 個必懂網頁與現代開發專有名詞</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- PDF 直接下載匯出引擎 (不依賴瀏覽器 window.print) -->
@@ -174,7 +174,7 @@
             網頁設計全解詞典
           </h1>
           <p class="text-xs text-ink-500 dark:text-zinc-400 mt-1">
-            100 核心名詞 ＋ 36 現代開發增訂版
+            100 核心名詞 ＋ 50 現代開發增訂版
           </p>
         </div>
         <button onclick="toggleMobileSidebar(false)" class="lg:hidden p-2 rounded-lg text-ink-500 hover:bg-paper-200 dark:hover:bg-zinc-800" aria-label="關閉目錄">
@@ -186,7 +186,7 @@
       <div class="px-4 py-3 border-b border-paper-200 dark:border-zinc-800 grid grid-cols-2 gap-1.5 text-xs">
         <button onclick="setFilterMode('all')" id="filter-all" class="filter-btn px-2.5 py-2 rounded-lg font-medium transition-colors text-left flex items-center justify-between bg-editorial-navy text-white">
           <span>全部詞條</span>
-          <span class="opacity-80 font-mono" id="count-all">136</span>
+          <span class="opacity-80 font-mono" id="count-all">150</span>
         </button>
         <button onclick="setFilterMode('core')" id="filter-core" class="filter-btn px-2.5 py-2 rounded-lg font-medium transition-colors text-left flex items-center justify-between bg-paper-200/70 dark:bg-zinc-800 text-ink-700 dark:text-zinc-300 hover:bg-paper-200">
           <span>原版核心</span>
@@ -194,7 +194,7 @@
         </button>
         <button onclick="setFilterMode('new')" id="filter-new" class="filter-btn px-2.5 py-2 rounded-lg font-medium transition-colors text-left flex items-center justify-between bg-paper-200/70 dark:bg-zinc-800 text-ink-700 dark:text-zinc-300 hover:bg-paper-200">
           <span>現代擴充</span>
-          <span class="opacity-70 font-mono">36</span>
+          <span class="opacity-70 font-mono" id="count-new">50</span>
         </button>
         <button onclick="setFilterMode('bookmarks')" id="filter-bookmarks" class="filter-btn px-2.5 py-2 rounded-lg font-medium transition-colors text-left flex items-center justify-between bg-paper-200/70 dark:bg-zinc-800 text-ink-700 dark:text-zinc-300 hover:bg-paper-200">
           <span>★ 書籤</span>
@@ -206,7 +206,7 @@
       <nav class="flex-1 overflow-y-auto px-3 py-3 space-y-1.5" aria-label="章節目錄">
         <div class="px-2 pb-1.5 flex items-center justify-between border-b border-paper-200/80 dark:border-zinc-800">
           <span class="text-[11px] font-bold uppercase tracking-widest text-ink-500 dark:text-zinc-500">
-            分類與細目清單 (136)
+            分類與細目清單 (150)
           </span>
           <button id="toggleAllChaptersBtn" onclick="toggleAllChapters()" class="text-[11px] font-medium text-editorial-navy dark:text-amber-400 hover:underline">
             全部收合
@@ -214,6 +214,16 @@
         </div>
         <div id="chapterNavList" class="space-y-2 pt-1">
           <!-- JS 動態生成條列式分類與細目 -->
+        </div>
+        <!-- 專題附錄快速入口 -->
+        <div class="pt-2 mt-2 border-t border-paper-200/80 dark:border-zinc-800">
+          <button onclick="scrollToCloudProviders()" class="w-full px-2.5 py-2 rounded-xl text-left text-xs font-semibold text-editorial-navy dark:text-amber-300 bg-paper-200/50 dark:bg-zinc-800/70 hover:bg-paper-200 dark:hover:bg-zinc-800 transition-colors flex items-center justify-between">
+            <span class="flex items-center gap-1.5 truncate">
+              <span>☁️</span>
+              <span class="truncate">附錄：三大雲端服務商比較</span>
+            </span>
+            <span class="text-[10px] font-mono opacity-70">專表</span>
+          </button>
         </div>
       </nav>
 
@@ -294,8 +304,38 @@
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
               <div class="max-w-2xl">
                 <div class="inline-flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-editorial-gold dark:text-amber-400 mb-2">
-                  <span>📖 數位精裝詞典 · 附生活比喻</span>
+                  <span>📖 數位精裝詞典 · 附生活比喻與雲端專表</span>
                 </div>
+                <h2 class="font-serif text-2xl sm:text-3xl font-black text-editorial-navy dark:text-white tracking-tight leading-tight">
+                  從網頁基礎到 AI 時代的 150 個關鍵名詞
+                </h2>
+                <p class="text-sm sm:text-base text-ink-700 dark:text-zinc-300 mt-3 leading-relaxed">
+                  本詞典以經典「100 個網頁設計必懂名詞」為骨幹，重新梳理 <strong>7 大知識章節</strong>，並增補 <strong>50 個現代程式基礎、雲端服務商（GCP / Vercel / Cloudflare）與 Vibe Coding（v0 / Bolt / Lovable）詞條</strong>。每個詞條皆附「白話定義」與「一句話生活比喻」，幫助您無痛建立完整的網頁開發知識地圖。
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-2 sm:gap-3 shrink-0">
+                <div class="px-4 py-2.5 rounded-xl bg-paper-100 dark:bg-zinc-800/80 border border-paper-200 dark:border-zinc-700 text-center min-w-[84px]">
+                  <div class="font-serif text-xl font-bold text-editorial-navy dark:text-amber-400">7</div>
+                  <div class="text-[11px] text-ink-500 dark:text-zinc-400">大知識章節</div>
+                </div>
+                <div class="px-4 py-2.5 rounded-xl bg-paper-100 dark:bg-zinc-800/80 border border-paper-200 dark:border-zinc-700 text-center min-w-[84px]">
+                  <div class="font-serif text-xl font-bold text-editorial-navy dark:text-amber-400">150</div>
+                  <div class="text-[11px] text-ink-500 dark:text-zinc-400">完整白話詞條</div>
+                </div>
+                <div class="px-4 py-2.5 rounded-xl bg-paper-100 dark:bg-zinc-800/80 border border-paper-200 dark:border-zinc-700 text-center min-w-[84px]">
+                  <div class="font-serif text-xl font-bold text-editorial-sage dark:text-emerald-400">+50</div>
+                  <div class="text-[11px] text-ink-500 dark:text-zinc-400">現代增補新詞</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 當前篩選狀態列 -->
+          <div class="no-print flex flex-wrap items-center justify-between gap-2 mb-5 pb-3 border-b border-paper-200 dark:border-zinc-800">
+            <div class="flex items-center gap-2 text-sm">
+              <span class="font-serif font-bold text-editorial-navy dark:text-zinc-100" id="currentViewTitle">全部章節詞條</span>
+              <span class="text-xs px-2 py-0.5 rounded-full bg-paper-200 dark:bg-zinc-800 text-ink-700 dark:text-zinc-300 font-mono" id="resultCountBadge">顯示 150 筆</span>
+            </div>
                 <h2 class="font-serif text-2xl sm:text-3xl font-black text-editorial-navy dark:text-white tracking-tight leading-tight">
                   從網頁基礎到 AI 時代的 136 個關鍵名詞
                 </h2>
@@ -324,7 +364,7 @@
           <div class="no-print flex flex-wrap items-center justify-between gap-2 mb-5 pb-3 border-b border-paper-200 dark:border-zinc-800">
             <div class="flex items-center gap-2 text-sm">
               <span class="font-serif font-bold text-editorial-navy dark:text-zinc-100" id="currentViewTitle">全部章節詞條</span>
-              <span class="text-xs px-2 py-0.5 rounded-full bg-paper-200 dark:bg-zinc-800 text-ink-700 dark:text-zinc-300 font-mono" id="resultCountBadge">顯示 136 筆</span>
+              <span class="text-xs px-2 py-0.5 rounded-full bg-paper-200 dark:bg-zinc-800 text-ink-700 dark:text-zinc-300 font-mono" id="resultCountBadge">顯示 148 筆</span>
             </div>
             <button id="resetFiltersBtn" onclick="resetAllFilters()" class="hidden text-xs font-medium text-editorial-gold dark:text-amber-400 hover:underline">
               重置所有篩選條件
@@ -340,11 +380,138 @@
           <div id="emptyState" class="no-print hidden py-16 text-center rounded-2xl bg-paper-50 dark:bg-zinc-900 border border-dashed border-paper-300 dark:border-zinc-700">
             <div class="text-4xl mb-3">📚</div>
             <h3 class="font-serif text-lg font-bold text-ink-900 dark:text-zinc-100">找不到相符的詞條</h3>
-            <p class="text-sm text-ink-500 dark:text-zinc-400 mt-1">請試試其他關鍵字，或清除篩選條件瀏覽全部 136 個詞條。</p>
+            <p class="text-sm text-ink-500 dark:text-zinc-400 mt-1">請試試其他關鍵字，或清除篩選條件瀏覽全部 150 個詞條。</p>
             <button onclick="resetAllFilters()" class="mt-4 px-4 py-2 rounded-xl bg-editorial-navy text-white text-sm font-medium hover:opacity-90 transition-opacity">
               顯示全部詞條
             </button>
           </div>
+
+          <!-- =============================================================== -->
+          <!-- 專題附錄：三大雲端服務商（Google Cloud / Vercel / Cloudflare）功能對照專區 -->
+          <!-- =============================================================== -->
+          <section id="cloudProvidersSection" class="no-print mt-14 pt-10 border-t border-paper-200 dark:border-zinc-800 scroll-mt-24">
+            <div class="mb-5">
+              <div class="text-xs font-mono font-bold tracking-widest uppercase text-editorial-gold dark:text-amber-400">
+                APPENDIX · CLOUD PROVIDERS GUIDE
+              </div>
+              <h3 class="font-serif text-xl sm:text-2xl font-bold text-editorial-navy dark:text-white mt-1 flex items-center gap-2">
+                <span>☁️</span>
+                <span>三大雲端服務商核心服務與分工對照</span>
+              </h3>
+              <p class="text-xs sm:text-sm text-ink-500 dark:text-zinc-400 mt-1">
+                現代網站通常不是只選一家，而是依強項混搭：程式碼放 <strong>GitHub</strong> → 畫面部署在 <strong>Vercel</strong> → 網域與圖片交給 <strong>Cloudflare</strong> → 資料庫與 AI 接 <strong>Google Cloud / Firebase</strong>。
+              </p>
+            </div>
+
+            <!-- 三張核心特色卡片 -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+              <!-- Vercel -->
+              <div class="rounded-2xl bg-paper-50 dark:bg-zinc-900 border border-paper-200 dark:border-zinc-800 p-5 book-shadow flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="font-serif text-lg font-bold text-editorial-navy dark:text-white">▲ Vercel</span>
+                    <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-zinc-200 text-zinc-800 dark:bg-zinc-800 dark:text-zinc-300">前端部署首選</span>
+                  </div>
+                  <p class="text-xs text-editorial-gold dark:text-amber-400 font-medium mb-3">💡 比喻：門市裝潢與自動開張櫃檯</p>
+                  <ul class="text-xs text-ink-700 dark:text-zinc-300 space-y-1.5 leading-relaxed">
+                    <li>• <strong>自動部署 (CI/CD)：</strong>綁定 GitHub，推送即上線，每個分支都有預覽網址。</li>
+                    <li>• <strong>Next.js 原生優化：</strong>Next.js 官方打造，SSR 與快取效能天花板。</li>
+                    <li>• <strong>輕量後端與檔案：</strong>Serverless / Edge Functions、Vercel Blob。</li>
+                    <li>• <strong>AI 生態：</strong>開源 AI SDK 與 <strong>v0</strong> 前端 UI 生成工具。</li>
+                  </ul>
+                </div>
+                <div class="mt-4 pt-3 border-t border-paper-200 dark:border-zinc-800 text-[11px] text-ink-500 dark:text-zinc-400">
+                  <strong>上手難度：</strong>極低 ｜ <strong>注意：</strong>商用流量超標費用較高
+                </div>
+              </div>
+
+              <!-- Cloudflare -->
+              <div class="rounded-2xl bg-paper-50 dark:bg-zinc-900 border border-paper-200 dark:border-zinc-800 p-5 book-shadow flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="font-serif text-lg font-bold text-editorial-navy dark:text-white">☁️ Cloudflare</span>
+                    <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-orange-100 text-orange-800 dark:bg-orange-950/60 dark:text-orange-300">加速防駭省錢王</span>
+                  </div>
+                  <p class="text-xs text-editorial-gold dark:text-amber-400 font-medium mb-3">💡 比喻：特種保全＋全球特快物流＋免運倉庫</p>
+                  <ul class="text-xs text-ink-700 dark:text-zinc-300 space-y-1.5 leading-relaxed">
+                    <li>• <strong>網路與資安霸主：</strong>全球最快免費 DNS、CDN、WAF 防火牆、DDoS 防護與 Turnstile 驗證。</li>
+                    <li>• <strong>邊緣託管與運算：</strong>Cloudflare Pages（免費架站）、Workers（全球邊緣執行）。</li>
+                    <li>• <strong>R2 零流量費儲存：</strong>存大量圖片與影音完全不收下載流量費，電商圖床神器。</li>
+                    <li>• <strong>邊緣資料庫與 AI：</strong>D1 (SQLite)、KV 鍵值儲存、Workers AI。</li>
+                  </ul>
+                </div>
+                <div class="mt-4 pt-3 border-t border-paper-200 dark:border-zinc-800 text-[11px] text-ink-500 dark:text-zinc-400">
+                  <strong>上手難度：</strong>中低 ｜ <strong>強項：</strong>免費額度極大方、CP 值最高
+                </div>
+              </div>
+
+              <!-- Google Cloud -->
+              <div class="rounded-2xl bg-paper-50 dark:bg-zinc-900 border border-paper-200 dark:border-zinc-800 p-5 book-shadow flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="font-serif text-lg font-bold text-editorial-navy dark:text-white">🌐 Google Cloud (GCP)</span>
+                    <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 dark:bg-blue-950/60 dark:text-blue-300">全能基礎設施</span>
+                  </div>
+                  <p class="text-xs text-editorial-gold dark:text-amber-400 font-medium mb-3">💡 比喻：大型中央廚房、銀行金庫與 AI 大腦</p>
+                  <ul class="text-xs text-ink-700 dark:text-zinc-300 space-y-1.5 leading-relaxed">
+                    <li>• <strong>後端運算：</strong>Cloud Run（無伺服器容器）、Compute Engine (VM)、GKE (K8s)。</li>
+                    <li>• <strong>資料庫與儲存：</strong>Firebase (Firestore / Auth)、Cloud SQL、BigQuery 大數據、Cloud Storage。</li>
+                    <li>• <strong>AI 核心大腦：</strong>Vertex AI、Gemini API、GPU 算力租用與 Data Agent。</li>
+                    <li>• <strong>企業資安：</strong>Cloud Armor、App Check 防刷量與細粒度權限控管。</li>
+                  </ul>
+                </div>
+                <div class="mt-4 pt-3 border-t border-paper-200 dark:border-zinc-800 text-[11px] text-ink-500 dark:text-zinc-400">
+                  <strong>上手難度：</strong>中高 ｜ <strong>強項：</strong>重型後端、會員資料庫與 AI 整合
+                </div>
+              </div>
+            </div>
+
+            <!-- 服務維度精簡對照表 -->
+            <div class="rounded-2xl bg-paper-50 dark:bg-zinc-900 border border-paper-200 dark:border-zinc-800 overflow-x-auto book-shadow">
+              <table class="w-full text-left text-xs border-collapse min-w-[600px]">
+                <thead>
+                  <tr class="bg-paper-200/70 dark:bg-zinc-800/90 text-ink-700 dark:text-zinc-300 border-b border-paper-200 dark:border-zinc-700">
+                    <th class="py-3 px-4 font-bold w-28">比較維度</th>
+                    <th class="py-3 px-4 font-bold">Vercel</th>
+                    <th class="py-3 px-4 font-bold">Cloudflare</th>
+                    <th class="py-3 px-4 font-bold">Google Cloud (GCP)</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-paper-200 dark:divide-zinc-800 text-ink-700 dark:text-zinc-300">
+                  <tr>
+                    <td class="py-2.5 px-4 font-semibold text-editorial-navy dark:text-amber-400">核心定位</td>
+                    <td class="py-2.5 px-4">現代網頁託管與自動化部署 (PaaS)</td>
+                    <td class="py-2.5 px-4">全球邊緣運算、CDN 與網路資安</td>
+                    <td class="py-2.5 px-4">全方位大型雲端基礎設施 (IaaS/PaaS)</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-4 font-semibold text-editorial-navy dark:text-amber-400">網站與運算</td>
+                    <td class="py-2.5 px-4">靜態網站、Next.js、Serverless / Edge Functions</td>
+                    <td class="py-2.5 px-4">Cloudflare Pages、Workers (邊緣運算)</td>
+                    <td class="py-2.5 px-4">Compute Engine (VM)、Cloud Run、GKE</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-4 font-semibold text-editorial-navy dark:text-amber-400">資料庫儲存</td>
+                    <td class="py-2.5 px-4">Vercel Blob、原生整合 Neon / Supabase</td>
+                    <td class="py-2.5 px-4"><strong>R2 (免流量費)</strong>、D1 (SQLite)、KV</td>
+                    <td class="py-2.5 px-4">Firebase / Firestore、Cloud SQL、BigQuery</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-4 font-semibold text-editorial-navy dark:text-amber-400">網路與資安</td>
+                    <td class="py-2.5 px-4">基礎 DDoS 防護、自動 SSL 憑證</td>
+                    <td class="py-2.5 px-4"><strong>最強項：</strong>DNS、CDN、WAF、Anti-Bot</td>
+                    <td class="py-2.5 px-4">Cloud Armor、Cloud CDN、VPC 網路</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-4 font-semibold text-editorial-navy dark:text-amber-400">AI 服務</td>
+                    <td class="py-2.5 px-4">Vercel AI SDK、v0 (UI 生成)</td>
+                    <td class="py-2.5 px-4">Workers AI (邊緣推論)、AI Gateway</td>
+                    <td class="py-2.5 px-4"><strong>最強項：</strong>Vertex AI、Gemini API、GPU</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
 
           <!-- =============================================================== -->
           <!-- 底部：A4 紙本統整閱讀與 PDF 列印專區 -->
@@ -359,10 +526,10 @@
                     <span>🖨️ A4 紙本閱讀與列印專區</span>
                   </div>
                   <h3 class="font-serif text-xl sm:text-2xl font-bold text-editorial-navy dark:text-white">
-                    全書 136 詞條 A4 統整總表（可直接下載 PDF）
+                    全書 150 詞條＋雲端專表 A4 統整總表（可直接下載 PDF）
                   </h3>
                   <p class="text-xs sm:text-sm text-ink-500 dark:text-zinc-400 mt-1">
-                    下方已為您編排為標準 <strong>A4 直式（210 × 297mm）</strong> 書頁格式。點擊「<strong>直接下載 A4 PDF</strong>」將自動分頁並匯出 PDF 檔；若想印出可選取文字版本，也可下載離線列印檔於電腦開啟列印。
+                    下方已為您編排為標準 <strong>A4 直式（210 × 297mm）</strong> 書頁格式（含三大雲端服務商對照表）。點擊「<strong>直接下載 A4 PDF</strong>」將自動分頁並匯出 PDF 檔；若想印出可選取文字版本，也可下載離線列印檔於電腦開啟列印。
                   </p>
                 </div>
                 <div class="flex flex-wrap items-center gap-2 shrink-0">
@@ -476,7 +643,7 @@
       </div>
       <div>
         <h4 class="font-serif text-lg font-bold text-editorial-navy dark:text-white">正在排版並匯出 A4 PDF</h4>
-        <p id="pdfProgressText" class="text-xs text-ink-500 dark:text-zinc-400 mt-1">準備 136 個詞條與自動分頁中...</p>
+        <p id="pdfProgressText" class="text-xs text-ink-500 dark:text-zinc-400 mt-1">準備 150 個詞條與自動分頁中...</p>
       </div>
       <div class="w-full h-2 rounded-full bg-paper-200 dark:bg-zinc-800 overflow-hidden">
         <div id="pdfProgressBar" class="h-full bg-editorial-navy dark:bg-amber-500 transition-all duration-200 rounded-full" style="width: 5%"></div>
@@ -492,10 +659,10 @@
 
   <script>
     // =========================================================================
-    // 1. 章節定義 (7 大章節，完整對應並擴充原檔案架構)
+    // 1. 七大章節定義
     // =========================================================================
     const CHAPTERS = [
-      { id: 'basic',    num: 'Ch.01', title: '基礎概念',       desc: '網站運作的底層邏輯、網址、協定與角色分工', icon: '🏛️' },
+      { id: 'basic',    num: 'Ch.01', title: '基礎概念', desc: '網路運作基石、程式核心觀念與前後端分工', icon: '🏛️' },
       { id: 'design',   num: 'Ch.02', title: '設計原則與方法', desc: '版面排版、視覺心理、互動體驗與轉化策略', icon: '🎨' },
       { id: 'frontend', num: 'Ch.03', title: '前端技術與框架', desc: '打造使用者看得到、點得到的畫面與互動引擎', icon: '⚡' },
       { id: 'backend',  num: 'Ch.04', title: '後端技術與資料庫', desc: '處理商業邏輯、會員驗證與資料儲存的幕後大腦', icon: '🗄️' },
@@ -505,10 +672,10 @@
     ];
 
     // =========================================================================
-    // 2. 完整 136 個詞條資料庫 (含原檔 100 詞條 + 36 現代增訂詞條)
+    // 2. 完整詞條資料庫 (含原檔 100 詞條 + 現代增訂詞條)
     // =========================================================================
     const TERMS = [
-      // ==================== Ch.01 基礎概念 (24) ====================
+      // ==================== Ch.01 基礎概念 (30) ====================
       { id: 1, cat: 'basic', en: 'HTML', zh: '超文本標記語言', full: 'HyperText Markup Language', isNew: false,
         def: '構成所有網頁最基礎的語言，用來定義網頁的結構與內容，例如哪裡是標題、段落、圖片、連結或按鈕。',
         analogy: '就像蓋房子時的「鋼筋水泥骨架」，決定了客廳、房間和門窗的位置。', tags: ['CSS', 'JavaScript', 'DOM'] },
@@ -580,7 +747,25 @@
         analogy: '24 小時不打烊的「自動化中央工廠」，隨時待命處理客人的訂單需求。', tags: ['Web Hosting', 'Load Balancer', 'Serverless'] },
       { id: 24, cat: 'basic', en: 'Static vs Dynamic', zh: '靜態與動態網頁', full: 'Static & Dynamic Web Pages', isNew: true,
         def: '靜態網頁內容固定（每個人看到都一樣，載入極快）；動態網頁會依登入者或資料庫內容即時生成不同畫面（如電商後台）。',
-        analogy: '靜態網頁像「印好的紙本傳單」，動態網頁像「會依你的名字客製化印製的專屬帳單」。', tags: ['SSR', 'CMS', 'Vercel / Netlify'] },
+        analogy: '靜態網頁像「印好的紙本傳單」，動態網頁像「會依你的名字客製化印製的專屬帳單」。', tags: ['SSR', 'CMS', 'Vercel'] },
+      { id: 25, cat: 'basic', en: 'JSON', zh: '輕量級資料交換格式', full: 'JavaScript Object Notation', isNew: true,
+        def: '以「鍵值對（Key-Value，如 {"name": "小白", "price": 299}）」撰寫的純文字資料格式，因結構清晰、體積小且所有程式語言都能讀懂，成為前後端 API 與設定檔的絕對標準。',
+        analogy: '就像國際物流通用的「標準化條碼裝箱單」，不管是哪一國的伺服器或 AI 一看就能精準拆包讀取。', tags: ['API', 'REST API', 'NoSQL'] },
+      { id: 26, cat: 'basic', en: 'Tech Stack', zh: '技術棧（技術堆疊）', full: 'Technology Stack', isNew: true,
+        def: '開發一個完整網站所選用的所有技術組合套餐，通常涵蓋前端、後端、資料庫與雲端主機（例如現代 AI 開發主流：Next.js + React + Tailwind + Supabase + Vercel）。',
+        analogy: '像開餐廳選配的「整套廚房與門市設備套餐」，決定了這家店的出餐速度、維護成本與未來擴充彈性。', tags: ['前端開發', '後端開發', 'Framework'] },
+      { id: 27, cat: 'basic', en: 'Function', zh: '函式（函數）', full: 'Function', isNew: true,
+        def: '把一段會重複使用的程式邏輯打包並取個名字（例如 calculateTotal()），之後只要給它輸入資料並呼叫名字，它就會自動算完並交回結果，避免到處複製貼上相同的程式碼。',
+        analogy: '像廚房裡的「果汁機」，把水果（參數）丟進去按一下開關（呼叫函式），就會自動打出一杯果汁（回傳值）。', tags: ['JavaScript', 'Component', 'Package / Library'] },
+      { id: 28, cat: 'basic', en: 'Component', zh: '元件（組件）', full: 'UI Component', isNew: true,
+        def: '現代前端開發的核心單位：將網頁上某一塊「外觀樣式＋互動功能」打包成獨立且可重複使用的模組（例如：商品卡片、導覽列、登入按鈕），改一處就能全站同步更新。',
+        analogy: '就像「樂高積木塊」，每個積木都有獨立功能，你可以把同一款按鈕積木重複拼在首頁、購物車與結帳頁。', tags: ['React.js', 'Vue.js', 'shadcn/ui'] },
+      { id: 29, cat: 'basic', en: 'Package / Library', zh: '套件（函式庫）', full: 'Software Package / Library (npm)', isNew: true,
+        def: '其他開發者已經寫好、測試完並打包分享的現成程式碼工具（如畫圖表的 ECharts、裁切圖片的 Cropper.js）。開發者透過 npm 等管理工具安裝後，需要時直接「主動呼叫」它，免重造輪子。',
+        analogy: '像去五金行買現成的「電動螺絲起子或門鎖」，你需要鎖螺絲時才拿起來用，主導權完全在你手上。', tags: ['Framework', 'Function', 'Node.js'] },
+      { id: 30, cat: 'basic', en: 'Framework', zh: '框架', full: 'Web Application Framework', isNew: true,
+        def: '一套已經規劃好資料夾結構、運作流程與開發規則的大型半成品骨架（如 Next.js、Django、Laravel）。與套件最大的差別在於「控制反轉」：你必須照框架的規矩把程式碼填進指定位置，由框架統一指揮運作。',
+        analogy: '套件是「工具箱」，框架則是「蓋好鋼骨與水電管線的預售屋毛胚」，你照著格局裝潢就能最快完工。', tags: ['Package / Library', 'Next.js', 'Tech Stack'] },
 
       // ==================== Ch.02 設計原則與方法 (24) ====================
       { id: 25, cat: 'design', en: 'RWD', zh: '響應式網頁設計', full: 'Responsive Web Design', isNew: false,
@@ -887,22 +1072,22 @@
         analogy: '寫程式專屬的「無限存檔點與時光機」，Vibe Coding 時防呆保命的第一道防線。', tags: ['GitHub', 'CI/CD', 'Vibe Coding'] },
       { id: 123, cat: 'perf', en: 'GitHub', zh: '雲端程式碼託管平台', full: 'GitHub (by Microsoft)', isNew: true,
         def: '全球最大的線上 Git 程式碼倉庫與開源社群。把本機程式碼推上 GitHub 不但能雲端備份，更能自動觸發 Vercel/Cloudflare 發布上線。',
-        analogy: '工程師的「雲端設計稿保險箱＋開源寶庫」，也是串接自動化部署的發令起點。', tags: ['Git', 'Vercel / Netlify', 'CI/CD'] },
-      { id: 124, cat: 'perf', en: 'Vercel / Netlify', zh: '現代前端自動部署平台', full: 'Vercel & Netlify', isNew: true,
-        def: '專為現代網頁打造的雲端託管平台。只要綁定 GitHub，每次存檔推送程式碼就會自動編譯、配發 HTTPS 網址並在全球邊緣節點瞬間上線。',
-        analogy: '「一鍵掛牌營業」的自動化開店服務，完全省去租主機與手動設定伺服器的苦工。', tags: ['Next.js', 'GitHub', 'Cloudflare'] },
-      { id: 125, cat: 'perf', en: 'Cloudflare', zh: '全球邊緣網路與資安霸主', full: 'Cloudflare', isNew: true,
-        def: '擋在網站最外層的超級防護網，提供免費極速 DNS、全球 CDN 加速、抵禦駭客 DDoS 攻擊，還有免費網站託管 (Pages) 與免流量費圖床 (R2)。',
-        analogy: '網站門口的「特種保全＋全球特快專遞＋省錢大倉庫」，正式營運網站幾乎必掛。', tags: ['CDN', 'DNS', 'SSL證書'] },
-      { id: 126, cat: 'perf', en: 'Docker', zh: '應用程式容器化技術', full: 'Docker Container', isNew: true,
+        analogy: '工程師的「雲端設計稿保險箱＋開源寶庫」，也是串接自動化部署的發令起點。', tags: ['Git', 'GitHub Pages', 'Vercel'] },
+      { id: 124, cat: 'perf', en: 'GitHub Pages', zh: 'GitHub 免費靜態網站託管', full: 'GitHub Pages', isNew: true,
+        def: 'GitHub 內建的免費靜態網頁發布功能。只要把純前端網頁（HTML/CSS/JS）存成 index.html 放進公開倉庫並開啟 Pages，就能立刻取得免費的 https://帳號.github.io/專案名/ 公開網址。',
+        analogy: '設計圖保險箱附贈的「免費街邊展示櫥窗」，不用額外租店面，放進 index.html 就能立刻開放路人參觀。', tags: ['GitHub', 'Vercel', '靜態與動態網頁'] },
+      { id: 125, cat: 'perf', en: 'Vercel', zh: '現代前端自動部署平台', full: 'Vercel (Next.js 官方雲端平台)', isNew: true,
+        def: '專為現代前端打造的雲端部署平台（亦是 Next.js 與 v0 的開發商）。綁定 GitHub 後推送即自動上線並配發分支預覽網址，提供 Serverless / Edge Functions、Vercel Blob 檔案儲存與 AI SDK。',
+        analogy: '「一鍵掛牌營業」的自動化精品門市，對 Next.js 支援度是業界天花板，個人專案免費額度大方。', tags: ['Next.js', 'v0', 'Cloudflare'] },
+      { id: 126, cat: 'perf', en: 'Cloudflare', zh: '全球邊緣網路與資安霸主', full: 'Cloudflare', isNew: true,
+        def: '擋在網站最外層的超級防護與加速平台，提供全球最快免費 DNS、CDN、WAF 防火牆與防機器人驗證（Turnstile），旗下還包含免費架站（Pages）、邊緣運算（Workers）、零流量費物件儲存（R2）與邊緣資料庫（D1/KV）。',
+        analogy: '網站門口的「特種保全＋全球特快物流＋免運費大倉庫」，CP 值極高，正式營運網站幾乎必掛。', tags: ['CDN', 'DNS', 'Vercel'] },
+      { id: 127, cat: 'perf', en: 'Google Cloud (GCP)', zh: 'Google 全方位雲端平台', full: 'Google Cloud Platform', isNew: true,
+        def: 'Google 企業級雲端基礎設施，涵蓋虛擬主機（Compute Engine）、無伺服器容器（Cloud Run）、大數據倉庫（BigQuery）、物件儲存（Cloud Storage），並深度整合 Firebase 資料庫與最強的 Vertex AI / Gemini API 算力。',
+        analogy: '超大型「中央廚房＋銀行金庫＋AI 超級大腦」，當網站需要重型後端運算、會員資料庫或串接 Gemini 時的首選。', tags: ['Firebase', 'Cloudflare', 'Serverless'] },
+      { id: 128, cat: 'perf', en: 'Docker', zh: '應用程式容器化技術', full: 'Docker Container', isNew: true,
         def: '把網站程式碼連同它需要的作業系統環境、套件版本一起打包成標準「容器」，確保在你的電腦能跑，搬到任何雲端主機也 100% 能跑。',
-        analogy: '國際航運的「標準貨櫃」，不管裡面裝什麼貨，卡車、火車和輪船都能直接無縫吊掛運送。', tags: ['CI/CD', '伺服器'] },
-      { id: 127, cat: 'perf', en: 'CI/CD', zh: '持續整合與持續部署', full: 'Continuous Integration / Continuous Deployment', isNew: true,
-        def: '一套自動化流水線：每當你把新程式推上 GitHub，系統就自動跑檢查測試，沒問題就自動打包發布到正式網站，免去人工上傳出錯。',
-        analogy: '工廠的「全自動品管＋包裝出貨產線」，按鈕一按就自動檢驗並上架到門市。', tags: ['GitHub', 'Vercel / Netlify', 'Docker'] },
-      { id: 128, cat: 'perf', en: 'Core Web Vitals', zh: '核心網頁體驗指標', full: 'Google Core Web Vitals (LCP / INP / CLS)', isNew: true,
-        def: 'Google 官方用來衡量網站「真實體感順不順」的三大指標：最大內容載入速度 (LCP)、點擊反應速度 (INP)、畫面會不會亂跳位移 (CLS)，直接影響 SEO 排名。',
-        analogy: 'Google 評審團的「網站體感三大考題」：開得夠快嗎？按了馬上反應嗎？字會不會突然跳走？', tags: ['SEO', 'PageSpeed Insights', 'Lighthouse'] },
+        analogy: '國際航運的「標準貨櫃」，不管裡面裝什麼貨，卡車、火車和輪船都能直接無縫吊掛運送。', tags: ['CI/CD', 'Google Cloud (GCP)', '伺服器'] },
 
       // ==================== Ch.07 AI 與現代開發架構 (8) ====================
       { id: 129, cat: 'ai', en: 'Vibe Coding', zh: '氛圍編程（AI 驅動開發）', full: 'Vibe Coding', isNew: true,
@@ -928,8 +1113,29 @@
         analogy: '開店不用自己蓋發電廠和自來水廠，直接「接上水電管線」就能專心做產品。', tags: ['Firebase', 'Supabase', 'SaaS'] },
       { id: 136, cat: 'ai', en: 'SaaS', zh: '軟體即服務', full: 'Software as a Service', isNew: true,
         def: '不需要下載安裝，直接打開瀏覽器並以月費／年費訂閱使用的雲端軟體服務（例如 Figma、Canva、Notion、Shopify）。',
-        analogy: '像「訂閱 Netflix 或健身房會籍」，隨時打開就能享受最新功能，不用買斷光碟片。', tags: ['BaaS', 'Figma', 'Canva'] }
+        analogy: '像「訂閱 Netflix 或健身房會籍」，隨時打開就能享受最新功能，不用買斷光碟片。', tags: ['BaaS', 'Figma', 'Canva'] },
+      { id: 137, cat: 'ai', en: 'v0', zh: 'Vercel AI 介面生成平台', full: 'v0 by Vercel', isNew: true,
+        def: '由 Vercel 推出的 AI 前端介面生成器。只要用白話描述或貼上參考截圖，幾秒內就能產出極具現代美感且可直接預覽的 React + Tailwind CSS + shadcn/ui 元件程式碼，是「0 → 1 快速起版」神器。',
+        analogy: '坐在你身邊的「極速前端美編設計師」，講完畫面需求 30 秒就交出可以直接上線的精緻網頁版型。', tags: ['Vercel', 'shadcn/ui', 'Vibe Coding'] },
+      { id: 138, cat: 'ai', en: 'Bolt.new', zh: '瀏覽器全端免配置 AI 平台', full: 'Bolt.new (by StackBlitz)', isNew: true,
+        def: '由 StackBlitz 打造的雲端全端 Vibe Coding 平台。完全不需要在電腦安裝 Node.js 或任何環境，直接透過瀏覽器容器技術，用自然語言就能同時生成前後端程式、安裝套件、即時預覽並一鍵部署上線。',
+        analogy: '免買工具就能直接開工的「雲端全配快閃工廠」，打開網頁說出點子，幾分鐘內就幫你把整座網站蓋好試營運。', tags: ['Lovable', 'v0', 'Vibe Coding'] },
+      { id: 139, cat: 'ai', en: 'Lovable', zh: 'AI 全端產品一鍵建置平台', full: 'Lovable (原 GPT Engineer)', isNew: true,
+        def: '主打讓非工程師也能打造完整商業 Web App 的熱門 Vibe Coding 平台。最大特色是「原生深度整合 Supabase 資料庫、會員登入與 GitHub 雙向同步」，生成畫面精美且能直接接手到 Cursor 精修。',
+        analogy: '專為創業者打造的「全自動產品孵化器」，連前台畫面、會員帳號和後端資料庫都幫你一條龍接好線。', tags: ['Bolt.new', 'Supabase', 'Vibe Coding'] },
+      { id: 140, cat: 'ai', en: 'Claude Code', zh: '終端機自主編程代理', full: 'Claude Code (Anthropic CLI Agent)', isNew: true,
+        def: '由 Anthropic 推出的命令列（CLI）自主 AI 工程師。直接運行於本機終端機，能讀懂整個專案資料夾的上下文，自主規劃任務、跨檔案修改程式碼、執行測試排錯與操作 Git 版本控制。',
+        analogy: '住進你電腦終端機裡的「資深全端工程師」，你只要交代目標，他會自己看檔案、寫程式、跑測試並修到好。', tags: ['CLI', 'AI IDE', 'Vibe Coding'] },
+      { id: 141, cat: 'ai', en: 'Token & Context Window', zh: '權杖與上下文視窗', full: 'AI Token & Context Window', isNew: true,
+        def: 'Token 是 AI 處理與計費的文字基本單位（約 1 個中文字 = 1~2 Tokens）；Context Window 則是 AI 單次對話的「短期記憶容量上限」，放進越多專案檔案或外掛（MCP），消耗的上下文額度就越多。',
+        analogy: 'Context Window 就像工程師的「辦公桌面大小」，Token 就是桌上的文件頁數；桌面擺滿了，最早放的文件就會被擠下桌忘記。', tags: ['MCP', 'AI IDE', 'Claude Code'] },
+      { id: 142, cat: 'ai', en: 'Spec Coding', zh: '規格驅動 AI 開發', full: 'Specification-Driven Development (PRD / Rules)', isNew: true,
+        def: '進階 Vibe Coding 的核心心法：在叫 AI 寫程式前，先撰寫清楚的產品規格書（PRD）與專案規則檔（如 CLAUDE.md、.cursorrules），明確鎖定技術棧、欄位與禁止事項，大幅避免 AI 邏輯錯亂或「改 A 壞 B」。',
+        analogy: '請工班裝潢前先簽好「白紙黑字的施工規格藍圖」，避免師傅憑感覺亂蓋，最後跟你想的完全不一樣。', tags: ['Vibe Coding', 'Git', 'Claude Code'] }
     ];
+
+    // 依陣列順序自動賦予連續編號 #001 ~ #150，確保各章節編號嚴謹連貫
+    TERMS.forEach((t, idx) => { t.id = idx + 1; });
 
     // =========================================================================
     // 3. 狀態管理
@@ -960,6 +1166,13 @@
       updateBookmarkCount();
       renderDictionary();
       renderPrintSummary();
+
+      // 動態同步總詞條數與現代擴充數顯示
+      const newCount = TERMS.filter(t => t.isNew).length;
+      const elAll = document.getElementById('count-all');
+      const elNew = document.getElementById('count-new');
+      if (elAll) elAll.textContent = TERMS.length;
+      if (elNew) elNew.textContent = newCount;
 
       // 監聽捲動顯示回到頂部按鈕
       window.addEventListener('scroll', () => {
@@ -1521,6 +1734,8 @@
       if (!doc) return;
 
       const isCompact = state.printLayoutMode === 'compact';
+      const totalCount = TERMS.length;
+      const newCount = TERMS.filter(t => t.isNew).length;
 
       // A4 扉頁與七大章節總覽索引
       const headerHtml = `
@@ -1531,16 +1746,16 @@
                 WEB DESIGN &amp; MODERN DEVELOPMENT LEXICON · A4 PRINT EDITION
               </div>
               <h2 class="font-serif text-2xl sm:text-3xl font-black text-[#1E3A5F] mt-1 tracking-tight">
-                網頁設計全解詞典 — 136 個核心與現代專有名詞統整本
+                網頁設計全解詞典 — ${totalCount} 個核心與現代專有名詞統整本
               </h2>
               <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">
-                完整收錄 100 個經典網頁設計基礎名詞 ＋ 36 個現代全端、雲端部署與 AI 協作增訂詞條（標記「新」者為現代擴充詞條）。
+                完整收錄 100 個經典網頁設計基礎名詞 ＋ ${newCount} 個現代全端、雲端服務商與 AI 協作增訂詞條（標記「新」者為現代擴充詞條），書末附三大雲端服務商對照表。
               </p>
             </div>
             <div class="text-right shrink-0 text-[11px] font-mono text-stone-500 leading-tight">
               <div class="font-bold text-[#1E3A5F]">2026 增訂版</div>
               <div>共 7 大章節</div>
-              <div>共 136 詞條</div>
+              <div>共 ${totalCount} 詞條</div>
             </div>
           </div>
 
@@ -1641,19 +1856,80 @@
         `;
       }).join('');
 
+      // 附錄：三大雲端服務商對照表（同步輸出至 A4 紙本版）
+      const cloudAppendixHtml = `
+        <div class="mt-6 mb-4 print-term-row">
+          <div class="print-chapter-header flex items-baseline justify-between bg-stone-100 border-l-4 border-[#B45309] px-3 py-1.5 mb-2.5 rounded-r">
+            <div>
+              <span class="font-mono text-xs font-bold text-[#B45309] mr-1.5">附錄</span>
+              <span class="font-serif text-base font-bold text-[#1E3A5F]">三大雲端服務商功能與分工對照表</span>
+            </div>
+            <span class="text-[10px] font-mono text-stone-500">Vercel · Cloudflare · GCP</span>
+          </div>
+          <table class="w-full border-collapse text-left text-[11px] border border-stone-300">
+            <thead>
+              <tr class="bg-stone-100 border-b border-stone-300 text-stone-700">
+                <th class="py-1.5 px-2.5 border-r border-stone-200 w-24">比較維度</th>
+                <th class="py-1.5 px-2.5 border-r border-stone-200">Vercel（門市與部署）</th>
+                <th class="py-1.5 px-2.5 border-r border-stone-200">Cloudflare（加速防駭省錢）</th>
+                <th class="py-1.5 px-2.5">Google Cloud / GCP（廚房與大腦）</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-stone-200 text-stone-800">
+              <tr>
+                <td class="py-1.5 px-2.5 font-bold border-r border-stone-200">核心定位</td>
+                <td class="py-1.5 px-2.5 border-r border-stone-200">現代網頁託管與自動化部署 (PaaS)</td>
+                <td class="py-1.5 px-2.5 border-r border-stone-200">全球邊緣運算、CDN 與網路資安</td>
+                <td class="py-1.5 px-2.5">全方位大型雲端基礎設施 (IaaS/PaaS)</td>
+              </tr>
+              <tr>
+                <td class="py-1.5 px-2.5 font-bold border-r border-stone-200">網站與運算</td>
+                <td class="py-1.5 px-2.5 border-r border-stone-200">靜態網站、Next.js、Serverless Functions</td>
+                <td class="py-1.5 px-2.5 border-r border-stone-200">Cloudflare Pages、Workers (邊緣運算)</td>
+                <td class="py-1.5 px-2.5">Compute Engine (VM)、Cloud Run、GKE</td>
+              </tr>
+              <tr>
+                <td class="py-1.5 px-2.5 font-bold border-r border-stone-200">資料庫儲存</td>
+                <td class="py-1.5 px-2.5 border-r border-stone-200">Vercel Blob、整合 Neon / Supabase</td>
+                <td class="py-1.5 px-2.5 border-r border-stone-200">R2 (免流量費圖床)、D1 (SQLite)、KV</td>
+                <td class="py-1.5 px-2.5">Firebase / Firestore、Cloud SQL、BigQuery</td>
+              </tr>
+              <tr>
+                <td class="py-1.5 px-2.5 font-bold border-r border-stone-200">網路與資安</td>
+                <td class="py-1.5 px-2.5 border-r border-stone-200">基礎 DDoS 防護、自動 SSL 憑證</td>
+                <td class="py-1.5 px-2.5 border-r border-stone-200">最強：DNS、CDN、WAF、Turnstile</td>
+                <td class="py-1.5 px-2.5">Cloud Armor、App Check、VPC 網路</td>
+              </tr>
+              <tr>
+                <td class="py-1.5 px-2.5 font-bold border-r border-stone-200">AI 服務</td>
+                <td class="py-1.5 px-2.5 border-r border-stone-200">Vercel AI SDK、v0 (UI 生成工具)</td>
+                <td class="py-1.5 px-2.5 border-r border-stone-200">Workers AI (邊緣推論)、AI Gateway</td>
+                <td class="py-1.5 px-2.5">最強：Vertex AI、Gemini API、GPU</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      `;
+
       const footerHtml = `
         <div class="mt-6 pt-3 border-t border-stone-300 flex items-center justify-between text-[10px] text-stone-500">
-          <span>《網頁設計全解詞典》136 詞條 A4 統整閱讀本</span>
+          <span>《網頁設計全解詞典》${totalCount} 詞條 A4 統整閱讀本</span>
           <span>建議列印設定：A4 直式 · 勾選「背景圖形」以保留重點底色</span>
         </div>
       `;
 
-      doc.innerHTML = headerHtml + chaptersHtml + footerHtml;
+      doc.innerHTML = headerHtml + chaptersHtml + cloudAppendixHtml + footerHtml;
     }
 
     function scrollToPrintSummary() {
       toggleMobileSidebar(false);
       const sec = document.getElementById('printSummarySection');
+      if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function scrollToCloudProviders() {
+      toggleMobileSidebar(false);
+      const sec = document.getElementById('cloudProvidersSection');
       if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
@@ -1687,6 +1963,8 @@
 
       try {
         const isCompact = state.printLayoutMode === 'compact';
+        const totalCount = TERMS.length;
+        const newCount = TERMS.filter(t => t.isNew).length;
         const PAGE_W = 794;
         const PAGE_H = 1123;
         const CONTENT_MAX_H = 995; // 預留上下邊距與頁尾頁碼空間
@@ -1701,13 +1979,13 @@
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px;">
               <div>
                 <div style="font-size:10px; font-weight:700; letter-spacing:0.12em; color:#B45309; font-family:monospace;">WEB DESIGN &amp; MODERN DEVELOPMENT LEXICON · A4 EDITION</div>
-                <div style="font-family:'Noto Serif TC',serif; font-size:22px; font-weight:900; color:#1E3A5F; margin-top:4px;">網頁設計全解詞典 — 136 詞條統整本</div>
-                <div style="font-size:11px; color:#57534E; margin-top:5px;">完整收錄 100 個經典網頁設計核心名詞 ＋ 36 個現代全端、雲端與 AI 增訂詞條（標記「新」者為擴充詞條）。</div>
+                <div style="font-family:'Noto Serif TC',serif; font-size:22px; font-weight:900; color:#1E3A5F; margin-top:4px;">網頁設計全解詞典 — ${totalCount} 詞條統整本</div>
+                <div style="font-size:11px; color:#57534E; margin-top:5px;">完整收錄 100 個經典網頁設計核心名詞 ＋ ${newCount} 個現代全端、雲端服務商與 AI 增訂詞條（標記「新」者為擴充詞條）。</div>
               </div>
               <div style="text-align:right; font-size:10px; color:#57534E; font-family:monospace; flex-shrink:0; line-height:1.5;">
                 <div style="font-weight:700; color:#1E3A5F;">2026 增訂版</div>
                 <div>${isCompact ? '精簡速查版' : '完整詳解版'}</div>
-                <div>共 7 章 / 136 詞</div>
+                <div>共 7 章 / ${totalCount} 詞</div>
               </div>
             </div>
             <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-top:12px; padding-top:10px; border-top:1px solid #E7E5E4; font-size:10px;">
@@ -1783,6 +2061,63 @@
           }
         });
 
+        // 附錄：三大雲端服務商對照表區塊（加入 PDF 最後）
+        const cloudEl = document.createElement('div');
+        cloudEl.innerHTML = `
+          <div style="margin-top:14px;">
+            <div style="display:flex; justify-content:space-between; align-items:baseline; background:#F5F5F4; border-left:4px solid #B45309; padding:6px 10px; margin-bottom:8px; border-radius:0 6px 6px 0;">
+              <div>
+                <span style="font-family:monospace; font-size:11px; font-weight:700; color:#B45309; margin-right:6px;">附錄</span>
+                <span style="font-family:'Noto Serif TC',serif; font-size:14px; font-weight:700; color:#1E3A5F;">三大雲端服務商功能與分工對照表</span>
+              </div>
+              <span style="font-family:monospace; font-size:10px; color:#78716C;">Vercel · Cloudflare · GCP</span>
+            </div>
+            <table style="width:100%; border-collapse:collapse; font-size:10px; border:1px solid #D6D3D1;">
+              <thead>
+                <tr style="background:#F5F5F4; color:#292524;">
+                  <th style="padding:5px 7px; border:1px solid #D6D3D1; text-align:left; width:74px;">比較維度</th>
+                  <th style="padding:5px 7px; border:1px solid #D6D3D1; text-align:left;">Vercel（門市與部署）</th>
+                  <th style="padding:5px 7px; border:1px solid #D6D3D1; text-align:left;">Cloudflare（加速防駭省錢）</th>
+                  <th style="padding:5px 7px; border:1px solid #D6D3D1; text-align:left;">Google Cloud / GCP（廚房與大腦）</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="padding:5px 7px; border:1px solid #E7E5E4; font-weight:700;">核心定位</td>
+                  <td style="padding:5px 7px; border:1px solid #E7E5E4;">現代網頁託管與自動部署 (PaaS)</td>
+                  <td style="padding:5px 7px; border:1px solid #E7E5E4;">全球邊緣運算、CDN 與資安</td>
+                  <td style="padding:5px 7px; border:1px solid #E7E5E4;">全方位大型雲端基礎設施</td>
+                </tr>
+                <tr>
+                  <td style="padding:5px 7px; border:1px solid #E7E5E4; font-weight:700;">網站運算</td>
+                  <td style="padding:5px 7px; border:1px solid #E7E5E4;">靜態網站、Next.js、Serverless</td>
+                  <td style="padding:5px 7px; border:1px solid #E7E5E4;">Cloudflare Pages、Workers</td>
+                  <td style="padding:5px 7px; border:1px solid #E7E5E4;">Compute Engine、Cloud Run、GKE</td>
+                </tr>
+                <tr>
+                  <td style="padding:5px 7px; border:1px solid #E7E5E4; font-weight:700;">資料儲存</td>
+                  <td style="padding:5px 7px; border:1px solid #E7E5E4;">Vercel Blob、Neon / Supabase</td>
+                  <td style="padding:5px 7px; border:1px solid #E7E5E4;">R2 (免流量費)、D1、KV</td>
+                  <td style="padding:5px 7px; border:1px solid #E7E5E4;">Firebase、Cloud SQL、BigQuery</td>
+                </tr>
+                <tr>
+                  <td style="padding:5px 7px; border:1px solid #E7E5E4; font-weight:700;">網路資安</td>
+                  <td style="padding:5px 7px; border:1px solid #E7E5E4;">基礎 DDoS、自動 SSL 憑證</td>
+                  <td style="padding:5px 7px; border:1px solid #E7E5E4;">最強：DNS、CDN、WAF、Turnstile</td>
+                  <td style="padding:5px 7px; border:1px solid #E7E5E4;">Cloud Armor、App Check、VPC</td>
+                </tr>
+                <tr>
+                  <td style="padding:5px 7px; border:1px solid #E7E5E4; font-weight:700;">AI 服務</td>
+                  <td style="padding:5px 7px; border:1px solid #E7E5E4;">Vercel AI SDK、v0 (UI 生成)</td>
+                  <td style="padding:5px 7px; border:1px solid #E7E5E4;">Workers AI、AI Gateway</td>
+                  <td style="padding:5px 7px; border:1px solid #E7E5E4;">最強：Vertex AI、Gemini API</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        `;
+        blocks.push({ type: 'item', el: cloudEl });
+
         // 2. 實際量測高度並自動分裝到一頁頁的 A4 容器中
         const pages = [];
         const createNewPage = () => {
@@ -1816,7 +2151,7 @@
         pages.forEach((p, idx) => {
           const footer = document.createElement('div');
           footer.style.cssText = 'position:absolute; left:42px; right:42px; bottom:20px; border-top:1px solid #D6D3D1; padding-top:6px; display:flex; justify-content:space-between; font-size:9.5px; color:#78716C; font-family:monospace;';
-          footer.innerHTML = `<span>《網頁設計全解詞典》136 詞條 A4 統整閱讀本</span><span>Page ${idx + 1} / ${totalPages}</span>`;
+          footer.innerHTML = `<span>《網頁設計全解詞典》${totalCount} 詞條 A4 統整閱讀本</span><span>Page ${idx + 1} / ${totalPages}</span>`;
           p.pageEl.appendChild(footer);
         });
 
@@ -1843,8 +2178,8 @@
 
         updateProgress(98, '正在封裝並觸發下載...');
         const fileName = isCompact
-          ? '網頁設計全解詞典_136詞條_A4精簡速查版.pdf'
-          : '網頁設計全解詞典_136詞條_A4完整詳解版.pdf';
+          ? `網頁設計全解詞典_${totalCount}詞條_A4精簡速查版.pdf`
+          : `網頁設計全解詞典_${totalCount}詞條_A4完整詳解版.pdf`;
         pdf.save(fileName);
 
         showToast(`✅ 已成功下載 A4 PDF（共 ${totalPages} 頁）`);
@@ -1865,12 +2200,12 @@
     function downloadPrintableHTML() {
       const docContent = document.getElementById('a4PrintableDoc')?.innerHTML || '';
       const modeLabel = state.printLayoutMode === 'compact' ? '精簡速查版' : '完整詳解版';
+      const totalCount = TERMS.length;
       const standaloneHtml = `<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <title>網頁設計全解詞典 — 136 詞條 A4 統整本 (${modeLabel})</title>
-  <script src="https://cdn.tailwindcss.com"><\/script>
+  <title>網頁設計全解詞典 — ${totalCount} 詞條 A4 統整本 (${modeLabel})</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
   <style>
     body { font-family: "Inter", "Noto Sans TC", sans-serif; background: #F5F5F4; color: #1C1917; margin: 0; padding: 24px 12px; }
@@ -1901,7 +2236,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `網頁設計全解詞典_136詞條_A4${modeLabel}.html`;
+      a.download = `網頁設計全解詞典_${totalCount}詞條_A4${modeLabel}.html`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
